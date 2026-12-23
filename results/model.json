@@ -1,0 +1,61 @@
+{
+ "intercept": 2.9506129033863724,
+ "measures": [
+  {
+   "name": "credit_vs_income",
+   "label": "Biggest month of credits, compared with income",
+   "mean": 8.251102404158216,
+   "scale": 5.218922732404882,
+   "weight": -0.5589205722063844
+  },
+  {
+   "name": "payments_in_month",
+   "label": "Payments received in that month, not counting pay",
+   "mean": 3.676427525622255,
+   "scale": 3.3848967974913076,
+   "weight": 3.234418850394398
+  },
+  {
+   "name": "split_branches",
+   "label": "Branches used for cash deposits under $10,000",
+   "mean": 1.1200585651537336,
+   "scale": 1.7501956375303238,
+   "weight": 2.5159131321160726
+  },
+  {
+   "name": "cash_vs_expected",
+   "label": "Cash compared with what the bank was told to expect",
+   "mean": 38.81070522781365,
+   "scale": 80.21126373067898,
+   "weight": 1.5929696052625801
+  },
+  {
+   "name": "times_passed_on",
+   "label": "Times a large transfer was sent straight on",
+   "mean": 0.5285505124450952,
+   "scale": 0.9786844376073554,
+   "weight": 2.5210734618924384
+  },
+  {
+   "name": "parts_sent",
+   "label": "Payments used to send the money on",
+   "mean": 0.45241581259150804,
+   "scale": 0.7982443344218889,
+   "weight": 0.9089560824203656
+  },
+  {
+   "name": "quiet_days",
+   "label": "Days of silence before a large credit",
+   "mean": 20.604685212298683,
+   "scale": 44.92357696370859,
+   "weight": 0.5344573749985325
+  },
+  {
+   "name": "cash_out_after",
+   "label": "Share of the largest credit withdrawn as cash",
+   "mean": 0.04639742708746832,
+   "scale": 0.09730449511260332,
+   "weight": 3.329837340841612
+  }
+ ]
+}

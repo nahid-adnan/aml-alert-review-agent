@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AML alert review agent | Case room</title>
+    <style>
+/*STYLE*/
+</style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap head">
+        <div>
+          <h1>The agent prepares the case. <em>A person decides.</em></h1>
+          <p id="lead"></p>
+          <span class="badge" id="badge"></span>
+        </div>
+        <div class="row k5" id="kpis"></div>
+      </div>
+    </header>
+    <div class="filters"><div class="wrap" id="bar"></div></div>
+    <main style="padding-top: 0">
+      <div class="wrap">
+        <div class="board">
+          <section class="panel c5">
+            <h2>Every strand is one customer</h2>
+            <span class="hint" id="flowhint"></span>
+            <div id="flow"></div>
+          </section>
+          <section class="panel c4">
+            <h2>Six months around the clock</h2>
+            <span class="hint">Press play, or select a day to open its case</span>
+            <div id="clock"></div>
+            <div class="key" style="justify-content: center">
+              <span><i class="dot" style="background: var(--in)"></i>In, pointing out</span
+              ><span><i class="dot" style="background: var(--look)"></i>Out, pointing in</span>
+            </div>
+          </section>
+          <section class="panel c3 try">
+            <h2 id="tryq"></h2>
+            <div id="trychart"></div>
+            <div class="choose" id="trychoose"></div>
+          </section>
+          <section class="panel c7" id="amounts">
+            <h2>Largest alert for each customer</h2>
+            <span class="hint">A bigger box is a bigger amount. Select one to open the case.</span>
+            <div id="tree"></div>
+          </section>
+          <section class="panel c5">
+            <h2>Who was flagged</h2>
+            <span class="hint">One figure is one customer. Select a figure to open the case, or a name to filter.</span>
+            <div id="people"></div>
+          </section>
+        </div>
+        <div class="row room" id="room">
+          <section class="panel side">
+            <h2>Case room</h2>
+            <p id="count" aria-live="polite" style="margin: 2px 0 0"></p>
+            <div id="list"></div>
+          </section>
+          <section class="panel" id="work"></section>
+          <section class="panel sheet" id="sheet" aria-live="polite"></section>
+          <section class="panel" id="why"></section>
+        </div>
+        <div class="row two">
+          <section class="panel" id="order1">
+            <h2>Who should a person open first?</h2>
+            <p id="orderhint"></p>
+            <div id="bump"></div>
+            <div class="key" style="margin-top: 8px">
+              <span><i class="dot" style="background: var(--look)"></i>Needs a closer look</span
+              ><span><i class="dot" style="background: var(--fine)"></i>✓ Honest customer</span>
+            </div>
+          </section>
+          <section class="panel" id="stories">
+            <h2>Can the model handle a story it has never seen?</h2>
+            <p id="hidhint"></p>
+            <div class="seg" id="seg" style="margin-bottom: 14px">
+              <button data-s="right_when_seen">Seen in training</button><button data-s="right_when_hidden">Hidden from training</button>
+            </div>
+            <div class="globes" id="hidden"></div>
+            <p id="tell" aria-live="polite"></p>
+          </section>
+        </div>
+        <section class="panel" id="fooled" style="margin-bottom: 16px">
+          <h2>Can you fool the fact checker?</h2>
+          <p>
+            Every dot is one error I planted in a correct case note. A filled dot was caught before a person saw the note. Pick an error and try it
+            yourself.
+          </p>
+          <div class="plant">
+            <div class="dots" id="planted"></div>
+            <div id="demo" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap">
+        <details>
+          <summary>Definitions and limits</summary>
+          <p id="modelimit"></p>
+          <p>
+            All customers and transactions are fictional. The model learned from 20 generated datasets and was tested on 20 others. The patterns were
+            planted, so a perfect test score shows that the code works. It does not show how well the model would find real crime. A story counts as
+            right when a customer who needs a review scores 0.5 or more, or an honest one scores less.
+          </p>
+          <p>
+            The agent can only read one customer at a time. It has no tool to change data, contact a customer or close a case. It never sees the model
+            score or the answer. The fact checker compares transaction IDs, dates, dollar amounts and percentages with the records. It cannot judge
+            whether the reasoning is good.
+          </p>
+          <p>Your decisions on this page are not saved. They disappear when you close it.</p>
+        </details>
+      </div>
+    </footer>
+    <div id="tip" role="status"></div>
+    <script>
+/*SCRIPT*/
+</script>
+  </body>
+</html>

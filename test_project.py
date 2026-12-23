@@ -1,6 +1,8 @@
 """Run with: python -m unittest -v"""
 import copy
+import csv
 import json
+import math
 import unittest
 
 from agent import Practice, investigate
@@ -114,6 +116,15 @@ class ProjectTest(unittest.TestCase):
             self.assertIsNone(investigate(self.db, "C259", reviewer)["note"])
 
     # The saved results
+    def test_model_reasons_add_up_to_the_score(self):
+        def rows(name):
+            with (ROOT / "results" / f"{name}.csv").open(encoding="utf-8", newline="") as f:
+                return {r.pop("customer_id"): r for r in csv.DictReader(f)}
+        scores = rows("ranking")
+        for cid, r in rows("reasons").items():
+            total = sum(float(v) for v in r.values())
+            self.assertAlmostEqual(1 / (1 + math.exp(-total)), float(scores[cid]["model_score"]), delta=0.001)
+
     def test_saved_cases_are_complete(self):
         work = json.loads((ROOT / "results" / "cases.json").read_text(encoding="utf-8"))
         self.assertEqual([c["customer_id"] for c in work["cases"]], [r["customer_id"] for r in queue(self.db)])

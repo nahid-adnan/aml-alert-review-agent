@@ -5,6 +5,7 @@ and is tested on 20 more. The hidden-story test removes one story from training 
 when the model meets something new.
 """
 import csv
+import json
 from datetime import datetime
 
 import numpy as np
@@ -146,12 +147,21 @@ def main(out=ROOT / "results"):
 
     score = model.predict_proba(published["x"])[:, 1]
     place = {cid: i for i, cid in enumerate((published["ids"][i] for i in np.argsort(-score, kind="stable")), 1)}
-    rows = []
+    rows, reasons = [], []
     for i, cid in enumerate(published["ids"]):
         push = explain(model, published["x"][i])
+        # The base and the eight pushes add up to the model's score, before it is squeezed to between 0 and 1.
+        reasons.append({"customer_id": cid, "base": f"{model[-1].intercept_[0]:.4f}", **{f: f"{p:.4f}" for f, p in zip(FEATURES, push)}})
         up, down = int(np.argmax(push)), int(np.argmin(push))
         rows.append({"customer_id": cid, "points_rank": i + 1, "model_rank": place[cid], "model_score": f"{score[i]:.3f}",
                      "pushed_up_by": list(FEATURES.values())[up], "pushed_down_by": list(FEATURES.values())[down]})
+    save(out / "reasons.csv", reasons)
+    # The whole model fits in a small file, so the dashboard can run it when you change the facts.
+    with (out / "model.json").open("w", encoding="utf-8", newline="\n") as f:
+        json.dump({"intercept": model[-1].intercept_[0], "measures": [
+            {"name": n, "label": FEATURES[n], "mean": m, "scale": s, "weight": w}
+            for n, m, s, w in zip(FEATURES, model[0].mean_, model[0].scale_, model[-1].coef_[0])]}, f, indent=1)
+        f.write("\n")
     save(out / "ranking.csv", sorted(rows, key=lambda r: r["model_rank"]))
     return rows
 

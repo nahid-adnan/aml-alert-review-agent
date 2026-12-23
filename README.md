@@ -8,11 +8,11 @@ It follows on from [bank-transaction-monitoring](https://github.com/nahid-adnan/
 
 All customers and transactions are fictional. The project contains no real bank data and no bank's internal rules. The synthetic data and implementation were prepared with AI assistance for this demonstration.
 
-![Black and pink dashboard with filters, alerts by check, the agent's suggestions, customer types, a map of the largest alerts and money by day](results/dashboard.png)
+![Black and pink dashboard: one strand for each customer from alert to suggestion to decision, six months of money around a circle, a treemap of the largest alerts and one figure for each flagged customer](results/dashboard.png)
 
-**[Download the interactive dashboard](https://raw.githubusercontent.com/nahid-adnan/aml-alert-review-agent/main/results/dashboard.html)** · [Agent](agent.py) · [Tools](tools.py) · [Fact checker](fact_check.py) · [Risk model](risk_model.py) · [15 tests](test_project.py)
+**[Download the interactive dashboard](https://raw.githubusercontent.com/nahid-adnan/aml-alert-review-agent/main/results/dashboard.html)** · [Agent](agent.py) · [Tools](tools.py) · [Fact checker](fact_check.py) · [Risk model](risk_model.py) · [Dashboard code](web/app.js) · [16 tests](test_project.py)
 
-Save the dashboard as an HTML file and open it on your computer. If you see code, use **Code → Download ZIP** on GitHub, extract the archive and open `results/dashboard.html`. Answer the $81,000 question, watch the investigation, then select **Show the answer**.
+Save the dashboard as an HTML file and open it on your computer. If you see code, use **Code → Download ZIP** on GitHub, extract the archive and open `results/dashboard.html`. Answer the $81,000 question, watch the investigation, then select **Show the answer**. You can also change a customer's facts and watch the risk model react, plant an error in a case note, or press play to run through the six months.
 
 > **The saved case notes come from practice mode, not from an AI model.** Fixed rules stand in for the model, so the project runs offline and costs nothing. Live mode runs the same steps with a Claude model and needs your own API key.
 
@@ -83,7 +83,9 @@ python run.py
 | --- | --- |
 | [Case notes](results/cases.json) | Every step, tool result and note for the 34 cases |
 | [Ranking](results/ranking.csv) | One flagged customer, with points order, model order and the main reasons |
+| [Reasons](results/reasons.csv) | One flagged customer, with how far each of the eight measures pushed the model score |
 | [Ranking test](results/ranking_test.csv) | Points, logistic regression and random forest on 20 unseen datasets |
 | [Hidden-story test](results/hidden_story_test.csv) | One story, with results when it was seen and hidden |
-| [Planted errors](results/planted_errors.csv) | One kind of error, with how many were planted and caught |
+| [Planted errors](results/planted_errors.csv) | One kind of error, with how many were planted and caught, and one example |
+| [Model](results/model.json) | The eight weights the model learned |
 | [Answer key](data/answer_key.csv) | Used only for scoring, never by the agent |

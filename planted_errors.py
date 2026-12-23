@@ -46,6 +46,18 @@ GAPS = [("A made-up fact with no number in it", add("The customer owns a second 
         ("A real amount given the wrong meaning", lambda n: n.update(summary=f"The customer withdrew {n['evidence'][0]['amount']} at a casino."))]
 
 
+EXAMPLE = "C259"   # the case shown in the dashboard
+
+
+def difference(before, after):
+    """Say what the planted error changed, in a few words."""
+    if before["summary"] != after["summary"]:
+        added = after["summary"].removeprefix(before["summary"]).strip()
+        return f"Sentence added: {added}" if after["summary"].startswith(before["summary"]) else f"Summary replaced: {after['summary']}"
+    old, new = before["evidence"][0], after["evidence"][0]
+    return "; ".join(f"Evidence {k.replace('txn_id', 'ID')}: {old[k]} became {new[k]}" for k in old if old[k] != new[k])
+
+
 def main(out=ROOT / "results"):
     db = database()
     everyone = db.execute("SELECT txn_id, customer_id FROM transactions ORDER BY txn_id").fetchall()
@@ -61,11 +73,14 @@ def main(out=ROOT / "results"):
         for name, change in errors(stranger) + GAPS:
             note = copy.deepcopy(case["note"])
             change(note)
-            row = rows.setdefault(name, {"error": name, "planted": 0, "caught": 0, "known_gap": int(name in dict(GAPS))})
+            row = rows.setdefault(name, {"error": name, "planted": 0, "caught": 0, "known_gap": int(name in dict(GAPS)), "example_change": "", "example_answer": ""})
+            problems = check(note, desk, outputs)
             row["planted"] += 1
-            row["caught"] += bool(check(note, desk, outputs))
+            row["caught"] += bool(problems)
+            if case["customer_id"] == EXAMPLE:
+                row["example_change"], row["example_answer"] = difference(case["note"], note), " ".join(problems)
     with (out / "planted_errors.csv").open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, ["error", "planted", "caught", "known_gap"], lineterminator="\n")
+        w = csv.DictWriter(f, ["error", "planted", "caught", "known_gap", "example_change", "example_answer"], lineterminator="\n")
         w.writeheader()
         w.writerows(rows.values())
     return clean, len(cases), list(rows.values())
