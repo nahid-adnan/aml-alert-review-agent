@@ -8,11 +8,11 @@ It follows on from [bank-transaction-monitoring](https://github.com/nahid-adnan/
 
 All customers and transactions are fictional. The project contains no real bank data and no bank's internal rules. The synthetic data and implementation were prepared with AI assistance for this demonstration.
 
-![A case in the dashboard: money in and out, the agent's five steps and the case note with checked evidence](results/case_room.png)
+![Black and pink dashboard with filters, alerts by check, the agent's suggestions, customer types, a map of the largest alerts and money by day](results/dashboard.png)
 
 **[Download the interactive dashboard](https://raw.githubusercontent.com/nahid-adnan/aml-alert-review-agent/main/results/dashboard.html)** · [Agent](agent.py) · [Tools](tools.py) · [Fact checker](fact_check.py) · [Risk model](risk_model.py) · [15 tests](test_project.py)
 
-Save the dashboard as an HTML file and open it on your computer. If you see code, use **Code → Download ZIP** on GitHub, extract the archive and open `results/dashboard.html`. Answer the question at the top, watch the investigation, then select **Show the answer**.
+Save the dashboard as an HTML file and open it on your computer. If you see code, use **Code → Download ZIP** on GitHub, extract the archive and open `results/dashboard.html`. Answer the $81,000 question, watch the investigation, then select **Show the answer**.
 
 > **The saved case notes come from practice mode, not from an AI model.** Fixed rules stand in for the model, so the project runs offline and costs nothing. Live mode runs the same steps with a Claude model and needs your own API key.
 
@@ -31,6 +31,8 @@ Save the dashboard as an HTML file and open it on your computer. If you see code
 3. **Look for an ordinary reason.** The note must include an innocent explanation and at least one question to ask.
 4. **Check the facts.** [Python compares](fact_check.py) every transaction ID, date, dollar amount and percentage with the records. It also rejects accusing words and attempts to close the case. Errors go back to the agent, which has two chances to fix them. After that, the case goes to a person without a note.
 5. **Stop.** The agent suggests *Look closer*, *Ask for documents* or *Likely explained*. No tool lets it close a case, change data or contact anyone.
+
+![One case: money in and out, the agent's five steps, the case note with checked evidence and the buttons for a person's decision](results/case_room.png)
 
 ## Testing the model on stories it has not seen
 
