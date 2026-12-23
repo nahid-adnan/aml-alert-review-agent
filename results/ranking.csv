@@ -1,0 +1,35 @@
+customer_id,points_rank,model_rank,model_score,pushed_up_by,pushed_down_by
+C374,10,1,1.000,Cash compared with what the bank was told to expect,"Biggest month of credits, compared with income"
+C139,21,2,1.000,Share of the largest credit withdrawn as cash,"Payments received in that month, not counting pay"
+C104,7,3,1.000,"Branches used for cash deposits under $10,000",Times a large transfer was sent straight on
+C273,8,4,1.000,Cash compared with what the bank was told to expect,"Biggest month of credits, compared with income"
+C056,32,5,1.000,Share of the largest credit withdrawn as cash,"Payments received in that month, not counting pay"
+C055,30,6,1.000,Share of the largest credit withdrawn as cash,"Payments received in that month, not counting pay"
+C166,29,7,1.000,"Payments received in that month, not counting pay","Branches used for cash deposits under $10,000"
+C268,11,8,1.000,"Branches used for cash deposits under $10,000",Times a large transfer was sent straight on
+C360,9,9,0.999,"Branches used for cash deposits under $10,000",Share of the largest credit withdrawn as cash
+C020,6,10,0.999,"Branches used for cash deposits under $10,000",Times a large transfer was sent straight on
+C192,12,11,0.999,"Branches used for cash deposits under $10,000",Share of the largest credit withdrawn as cash
+C289,4,12,0.998,"Branches used for cash deposits under $10,000",Share of the largest credit withdrawn as cash
+C276,5,13,0.997,"Branches used for cash deposits under $10,000",Times a large transfer was sent straight on
+C182,14,14,0.996,Times a large transfer was sent straight on,"Payments received in that month, not counting pay"
+C083,20,15,0.995,Share of the largest credit withdrawn as cash,"Payments received in that month, not counting pay"
+C285,16,16,0.995,Times a large transfer was sent straight on,"Branches used for cash deposits under $10,000"
+C286,31,17,0.994,"Payments received in that month, not counting pay","Branches used for cash deposits under $10,000"
+C142,15,18,0.992,Times a large transfer was sent straight on,"Payments received in that month, not counting pay"
+C132,28,19,0.991,"Payments received in that month, not counting pay","Branches used for cash deposits under $10,000"
+C387,27,20,0.987,"Payments received in that month, not counting pay","Branches used for cash deposits under $10,000"
+C272,19,21,0.982,Times a large transfer was sent straight on,"Branches used for cash deposits under $10,000"
+C193,13,22,0.946,"Branches used for cash deposits under $10,000",Times a large transfer was sent straight on
+C176,18,23,0.941,Times a large transfer was sent straight on,"Payments received in that month, not counting pay"
+C204,17,24,0.898,Times a large transfer was sent straight on,"Branches used for cash deposits under $10,000"
+C259,1,25,0.215,Times a large transfer was sent straight on,"Branches used for cash deposits under $10,000"
+C071,3,26,0.161,Times a large transfer was sent straight on,"Payments received in that month, not counting pay"
+C127,2,27,0.069,Times a large transfer was sent straight on,"Payments received in that month, not counting pay"
+C238,34,28,0.030,Days of silence before a large credit,"Payments received in that month, not counting pay"
+C225,33,29,0.029,Days of silence before a large credit,"Payments received in that month, not counting pay"
+C185,26,30,0.014,"Biggest month of credits, compared with income","Branches used for cash deposits under $10,000"
+C107,25,31,0.006,"Biggest month of credits, compared with income","Payments received in that month, not counting pay"
+C131,23,32,0.004,"Biggest month of credits, compared with income","Payments received in that month, not counting pay"
+C044,24,33,0.004,"Biggest month of credits, compared with income","Payments received in that month, not counting pay"
+C110,22,34,0.004,"Biggest month of credits, compared with income","Payments received in that month, not counting pay"

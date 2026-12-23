@@ -1,0 +1,6689 @@
+{
+ "reviewer": "Practice mode",
+ "live": false,
+ "cases": [
+  {
+   "customer_id": "C259",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Ask for documents",
+    "summary": "$81,000 arrived and 98% of it was sent on within two days, in one payment. It happened once in six months. The income on file is $8,000 a month.",
+    "innocent_explanation": "One large payment sent on in one piece can be a house deposit going to a conveyancer.",
+    "questions": [
+     "Is there a contract or invoice for this payment?",
+     "Who sent the money, and who received it?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T05352",
+      "date": "2026-02-13",
+      "amount": "$81,000",
+      "why": "The money that arrived"
+     },
+     {
+      "txn_id": "T05489",
+      "date": "2026-02-14",
+      "amount": "$79,380",
+      "why": "Sent on soon after"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C259",
+      "alerts": [
+       {
+        "check": "Money passed straight on",
+        "times_seen": 1,
+        "txn_id": "T05352",
+        "date": "2026-02-13",
+        "received": "$81,000",
+        "sent_within_48_hours": "$79,380",
+        "share_sent": "98%"
+       },
+       {
+        "check": "Income far above profile",
+        "times_seen": 1,
+        "month": "2026-02",
+        "received": "$88,734",
+        "income_on_file": "$8,000",
+        "times_income": 11.1
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C259",
+      "type": "Employee",
+      "monthly_income": "$8,000",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "Where did the money go after it arrived?",
+     "tool": "follow_money",
+     "input": {
+      "txn_id": "T05352",
+      "days": 2
+     },
+     "output": {
+      "payment": {
+       "txn_id": "T05352",
+       "date": "2026-02-13",
+       "time": "10:27",
+       "kind": "transfer_in",
+       "amount": "$81,000"
+      },
+      "days_followed": 2,
+      "sent_by_transfer": "$79,380",
+      "taken_as_cash": "$0",
+      "share_transferred": "98%",
+      "share_taken_as_cash": "0%",
+      "what_left": [
+       {
+        "txn_id": "T05489",
+        "date": "2026-02-14",
+        "time": "12:27",
+        "kind": "transfer_out",
+        "amount": "$79,380"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Was this a one-off or part of a pattern?",
+     "tool": "usual_months",
+     "input": {},
+     "output": {
+      "months": [
+       {
+        "month": "2026-01",
+        "money_in": "$7,384",
+        "money_out": "$3,023",
+        "payments_received": 2
+       },
+       {
+        "month": "2026-02",
+        "money_in": "$88,734",
+        "money_out": "$82,209",
+        "payments_received": 4
+       },
+       {
+        "month": "2026-03",
+        "money_in": "$7,734",
+        "money_out": "$2,765",
+        "payments_received": 3
+       },
+       {
+        "month": "2026-04",
+        "money_in": "$7,534",
+        "money_out": "$3,317",
+        "payments_received": 3
+       },
+       {
+        "month": "2026-05",
+        "money_in": "$7,384",
+        "money_out": "$3,426",
+        "payments_received": 2
+       },
+       {
+        "month": "2026-06",
+        "money_in": "$11,076",
+        "money_out": "$3,142",
+        "payments_received": 3
+       }
+      ]
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Ask for documents",
+      "summary": "$81,000 arrived and 98% of it was sent on within two days, in one payment. It happened once in six months. The income on file is $8,000 a month.",
+      "innocent_explanation": "One large payment sent on in one piece can be a house deposit going to a conveyancer.",
+      "questions": [
+       "Is there a contract or invoice for this payment?",
+       "Who sent the money, and who received it?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T05352",
+        "date": "2026-02-13",
+        "amount": "$81,000",
+        "why": "The money that arrived"
+       },
+       {
+        "txn_id": "T05489",
+        "date": "2026-02-14",
+        "amount": "$79,380",
+        "why": "Sent on soon after"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C127",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Ask for documents",
+    "summary": "$68,500 arrived and 98% of it was sent on within two days, in one payment. It happened once in six months. The income on file is $5,250 a month.",
+    "innocent_explanation": "One large payment sent on in one piece can be a house deposit going to a conveyancer.",
+    "questions": [
+     "Is there a contract or invoice for this payment?",
+     "Who sent the money, and who received it?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T05460",
+      "date": "2026-02-14",
+      "amount": "$68,500",
+      "why": "The money that arrived"
+     },
+     {
+      "txn_id": "T05661",
+      "date": "2026-02-15",
+      "amount": "$67,130",
+      "why": "Sent on soon after"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C127",
+      "alerts": [
+       {
+        "check": "Money passed straight on",
+        "times_seen": 1,
+        "txn_id": "T05460",
+        "date": "2026-02-14",
+        "received": "$68,500",
+        "sent_within_48_hours": "$67,130",
+        "share_sent": "98%"
+       },
+       {
+        "check": "Income far above profile",
+        "times_seen": 1,
+        "month": "2026-02",
+        "received": "$73,346",
+        "income_on_file": "$5,250",
+        "times_income": 14.0
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C127",
+      "type": "Employee",
+      "monthly_income": "$5,250",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "Where did the money go after it arrived?",
+     "tool": "follow_money",
+     "input": {
+      "txn_id": "T05460",
+      "days": 2
+     },
+     "output": {
+      "payment": {
+       "txn_id": "T05460",
+       "date": "2026-02-14",
+       "time": "10:05",
+       "kind": "transfer_in",
+       "amount": "$68,500"
+      },
+      "days_followed": 2,
+      "sent_by_transfer": "$67,130",
+      "taken_as_cash": "$0",
+      "share_transferred": "98%",
+      "share_taken_as_cash": "0%",
+      "what_left": [
+       {
+        "txn_id": "T05661",
+        "date": "2026-02-15",
+        "time": "19:05",
+        "kind": "transfer_out",
+        "amount": "$67,130"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Was this a one-off or part of a pattern?",
+     "tool": "usual_months",
+     "input": {},
+     "output": {
+      "months": [
+       {
+        "month": "2026-01",
+        "money_in": "$5,046",
+        "money_out": "$2,246",
+        "payments_received": 3
+       },
+       {
+        "month": "2026-02",
+        "money_in": "$73,346",
+        "money_out": "$69,428",
+        "payments_received": 3
+       },
+       {
+        "month": "2026-03",
+        "money_in": "$4,846",
+        "money_out": "$2,190",
+        "payments_received": 2
+       },
+       {
+        "month": "2026-04",
+        "money_in": "$4,846",
+        "money_out": "$2,196",
+        "payments_received": 2
+       },
+       {
+        "month": "2026-05",
+        "money_in": "$4,846",
+        "money_out": "$2,168",
+        "payments_received": 2
+       },
+       {
+        "month": "2026-06",
+        "money_in": "$7,269",
+        "money_out": "$1,834",
+        "payments_received": 3
+       }
+      ]
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Ask for documents",
+      "summary": "$68,500 arrived and 98% of it was sent on within two days, in one payment. It happened once in six months. The income on file is $5,250 a month.",
+      "innocent_explanation": "One large payment sent on in one piece can be a house deposit going to a conveyancer.",
+      "questions": [
+       "Is there a contract or invoice for this payment?",
+       "Who sent the money, and who received it?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T05460",
+        "date": "2026-02-14",
+        "amount": "$68,500",
+        "why": "The money that arrived"
+       },
+       {
+        "txn_id": "T05661",
+        "date": "2026-02-15",
+        "amount": "$67,130",
+        "why": "Sent on soon after"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C071",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Ask for documents",
+    "summary": "$52,000 arrived and 98% of it was sent on within two days, in one payment. It happened once in six months. The income on file is $8,050 a month.",
+    "innocent_explanation": "One large payment sent on in one piece can be a house deposit going to a conveyancer.",
+    "questions": [
+     "Is there a contract or invoice for this payment?",
+     "Who sent the money, and who received it?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T10340",
+      "date": "2026-03-28",
+      "amount": "$52,000",
+      "why": "The money that arrived"
+     },
+     {
+      "txn_id": "T10516",
+      "date": "2026-03-30",
+      "amount": "$50,960",
+      "why": "Sent on soon after"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C071",
+      "alerts": [
+       {
+        "check": "Money passed straight on",
+        "times_seen": 1,
+        "txn_id": "T10340",
+        "date": "2026-03-28",
+        "received": "$52,000",
+        "sent_within_48_hours": "$50,960",
+        "share_sent": "98%"
+       },
+       {
+        "check": "Income far above profile",
+        "times_seen": 1,
+        "month": "2026-03",
+        "received": "$59,430",
+        "income_on_file": "$8,050",
+        "times_income": 7.4
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C071",
+      "type": "Employee",
+      "monthly_income": "$8,050",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "Where did the money go after it arrived?",
+     "tool": "follow_money",
+     "input": {
+      "txn_id": "T10340",
+      "days": 2
+     },
+     "output": {
+      "payment": {
+       "txn_id": "T10340",
+       "date": "2026-03-28",
+       "time": "10:54",
+       "kind": "transfer_in",
+       "amount": "$52,000"
+      },
+      "days_followed": 2,
+      "sent_by_transfer": "$50,960",
+      "taken_as_cash": "$0",
+      "share_transferred": "98%",
+      "share_taken_as_cash": "0%",
+      "what_left": [
+       {
+        "txn_id": "T10516",
+        "date": "2026-03-30",
+        "time": "02:54",
+        "kind": "transfer_out",
+        "amount": "$50,960"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Was this a one-off or part of a pattern?",
+     "tool": "usual_months",
+     "input": {},
+     "output": {
+      "months": [
+       {
+        "month": "2026-01",
+        "money_in": "$7,430",
+        "money_out": "$5,943",
+        "payments_received": 2
+       },
+       {
+        "month": "2026-02",
+        "money_in": "$7,430",
+        "money_out": "$445",
+        "payments_received": 2
+       },
+       {
+        "month": "2026-03",
+        "money_in": "$59,430",
+        "money_out": "$53,926",
+        "payments_received": 3
+       },
+       {
+        "month": "2026-04",
+        "money_in": "$7,430",
+        "money_out": "$3,588",
+        "payments_received": 2
+       },
+       {
+        "month": "2026-05",
+        "money_in": "$11,145",
+        "money_out": "$2,688",
+        "payments_received": 3
+       },
+       {
+        "month": "2026-06",
+        "money_in": "$7,430",
+        "money_out": "$3,300",
+        "payments_received": 2
+       }
+      ]
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Ask for documents",
+      "summary": "$52,000 arrived and 98% of it was sent on within two days, in one payment. It happened once in six months. The income on file is $8,050 a month.",
+      "innocent_explanation": "One large payment sent on in one piece can be a house deposit going to a conveyancer.",
+      "questions": [
+       "Is there a contract or invoice for this payment?",
+       "Who sent the money, and who received it?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T10340",
+        "date": "2026-03-28",
+        "amount": "$52,000",
+        "why": "The money that arrived"
+       },
+       {
+        "txn_id": "T10516",
+        "date": "2026-03-30",
+        "amount": "$50,960",
+        "why": "Sent on soon after"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C289",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Look closer",
+    "summary": "5 cash deposits at 4 branches came to $43,350. Each was under $10,000. The customer told the bank to expect no regular cash. 1 of the 210 similar customers paid in more cash over the six months.",
+    "innocent_explanation": "The customer may be selling belongings, or running a small business with old details on file.",
+    "questions": [
+     "Where did the cash come from, and are there receipts?",
+     "Why were different branches used?",
+     "Is anyone telling the customer what to do with this money?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T02315",
+      "date": "2026-01-19",
+      "amount": "$9,550",
+      "why": "Cash deposit at the Hills branch"
+     },
+     {
+      "txn_id": "T02622",
+      "date": "2026-01-22",
+      "amount": "$9,100",
+      "why": "Cash deposit at the Central branch"
+     },
+     {
+      "txn_id": "T02196",
+      "date": "2026-01-18",
+      "amount": "$8,500",
+      "why": "Cash deposit at the Harbour branch"
+     },
+     {
+      "txn_id": "T02072",
+      "date": "2026-01-17",
+      "amount": "$8,100",
+      "why": "Cash deposit at the Central branch"
+     },
+     {
+      "txn_id": "T02574",
+      "date": "2026-01-21",
+      "amount": "$8,100",
+      "why": "Cash deposit at the North branch"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C289",
+      "alerts": [
+       {
+        "check": "Split cash deposits",
+        "times_seen": 3,
+        "deposits_under_10000": 5,
+        "branches": 4,
+        "total": "$43,350",
+        "expected_cash_for_this_time": "$0",
+        "start": "2026-01-02",
+        "end": "2026-01-22"
+       },
+       {
+        "check": "Income far above profile",
+        "times_seen": 1,
+        "month": "2026-01",
+        "received": "$47,920",
+        "income_on_file": "$4,950",
+        "times_income": 9.7
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C289",
+      "type": "Employee",
+      "monthly_income": "$4,950",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "I want to see each cash deposit in this period.",
+     "tool": "list_transactions",
+     "input": {
+      "start": "2026-01-02",
+      "end": "2026-01-22",
+      "kinds": [
+       "cash_deposit"
+      ]
+     },
+     "output": {
+      "found": 5,
+      "total": "$43,350",
+      "transactions": [
+       {
+        "txn_id": "T02072",
+        "date": "2026-01-17",
+        "time": "09:04",
+        "kind": "cash_deposit",
+        "amount": "$8,100",
+        "branch": "Central"
+       },
+       {
+        "txn_id": "T02196",
+        "date": "2026-01-18",
+        "time": "09:29",
+        "kind": "cash_deposit",
+        "amount": "$8,500",
+        "branch": "Harbour"
+       },
+       {
+        "txn_id": "T02315",
+        "date": "2026-01-19",
+        "time": "10:56",
+        "kind": "cash_deposit",
+        "amount": "$9,550",
+        "branch": "Hills"
+       },
+       {
+        "txn_id": "T02574",
+        "date": "2026-01-21",
+        "time": "16:09",
+        "kind": "cash_deposit",
+        "amount": "$8,100",
+        "branch": "North"
+       },
+       {
+        "txn_id": "T02622",
+        "date": "2026-01-22",
+        "time": "10:55",
+        "kind": "cash_deposit",
+        "amount": "$9,100",
+        "branch": "Central"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Do similar customers use this much cash?",
+     "tool": "compare_with_similar",
+     "input": {},
+     "output": {
+      "type": "Employee",
+      "other_customers": 210,
+      "had_a_bigger_month": 4,
+      "paid_in_more_cash": 1,
+      "this_customers_biggest_month": "$47,920",
+      "this_customers_total_cash": "$43,350"
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Look closer",
+      "summary": "5 cash deposits at 4 branches came to $43,350. Each was under $10,000. The customer told the bank to expect no regular cash. 1 of the 210 similar customers paid in more cash over the six months.",
+      "innocent_explanation": "The customer may be selling belongings, or running a small business with old details on file.",
+      "questions": [
+       "Where did the cash come from, and are there receipts?",
+       "Why were different branches used?",
+       "Is anyone telling the customer what to do with this money?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T02315",
+        "date": "2026-01-19",
+        "amount": "$9,550",
+        "why": "Cash deposit at the Hills branch"
+       },
+       {
+        "txn_id": "T02622",
+        "date": "2026-01-22",
+        "amount": "$9,100",
+        "why": "Cash deposit at the Central branch"
+       },
+       {
+        "txn_id": "T02196",
+        "date": "2026-01-18",
+        "amount": "$8,500",
+        "why": "Cash deposit at the Harbour branch"
+       },
+       {
+        "txn_id": "T02072",
+        "date": "2026-01-17",
+        "amount": "$8,100",
+        "why": "Cash deposit at the Central branch"
+       },
+       {
+        "txn_id": "T02574",
+        "date": "2026-01-21",
+        "amount": "$8,100",
+        "why": "Cash deposit at the North branch"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C276",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Look closer",
+    "summary": "5 cash deposits at 4 branches came to $40,300. Each was under $10,000. The customer told the bank to expect no regular cash. None of the 210 similar customers paid in more cash over the six months.",
+    "innocent_explanation": "The customer may be selling belongings, or running a small business with old details on file.",
+    "questions": [
+     "Where did the cash come from, and are there receipts?",
+     "Why were different branches used?",
+     "Is anyone telling the customer what to do with this money?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T05707",
+      "date": "2026-02-16",
+      "amount": "$8,900",
+      "why": "Cash deposit at the Central branch"
+     },
+     {
+      "txn_id": "T05505",
+      "date": "2026-02-14",
+      "amount": "$8,700",
+      "why": "Cash deposit at the Hills branch"
+     },
+     {
+      "txn_id": "T06061",
+      "date": "2026-02-19",
+      "amount": "$7,850",
+      "why": "Cash deposit at the Hills branch"
+     },
+     {
+      "txn_id": "T05957",
+      "date": "2026-02-18",
+      "amount": "$7,550",
+      "why": "Cash deposit at the Harbour branch"
+     },
+     {
+      "txn_id": "T05644",
+      "date": "2026-02-15",
+      "amount": "$7,300",
+      "why": "Cash deposit at the North branch"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C276",
+      "alerts": [
+       {
+        "check": "Split cash deposits",
+        "times_seen": 5,
+        "deposits_under_10000": 5,
+        "branches": 4,
+        "total": "$40,300",
+        "expected_cash_for_this_time": "$0",
+        "start": "2026-01-30",
+        "end": "2026-02-19"
+       },
+       {
+        "check": "Income far above profile",
+        "times_seen": 2,
+        "month": "2026-02",
+        "received": "$47,684",
+        "income_on_file": "$8,000",
+        "times_income": 6.0
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C276",
+      "type": "Employee",
+      "monthly_income": "$8,000",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "I want to see each cash deposit in this period.",
+     "tool": "list_transactions",
+     "input": {
+      "start": "2026-01-30",
+      "end": "2026-02-19",
+      "kinds": [
+       "cash_deposit"
+      ]
+     },
+     "output": {
+      "found": 5,
+      "total": "$40,300",
+      "transactions": [
+       {
+        "txn_id": "T05505",
+        "date": "2026-02-14",
+        "time": "13:38",
+        "kind": "cash_deposit",
+        "amount": "$8,700",
+        "branch": "Hills"
+       },
+       {
+        "txn_id": "T05644",
+        "date": "2026-02-15",
+        "time": "14:45",
+        "kind": "cash_deposit",
+        "amount": "$7,300",
+        "branch": "North"
+       },
+       {
+        "txn_id": "T05707",
+        "date": "2026-02-16",
+        "time": "11:32",
+        "kind": "cash_deposit",
+        "amount": "$8,900",
+        "branch": "Central"
+       },
+       {
+        "txn_id": "T05957",
+        "date": "2026-02-18",
+        "time": "14:36",
+        "kind": "cash_deposit",
+        "amount": "$7,550",
+        "branch": "Harbour"
+       },
+       {
+        "txn_id": "T06061",
+        "date": "2026-02-19",
+        "time": "16:04",
+        "kind": "cash_deposit",
+        "amount": "$7,850",
+        "branch": "Hills"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Do similar customers use this much cash?",
+     "tool": "compare_with_similar",
+     "input": {},
+     "output": {
+      "type": "Employee",
+      "other_customers": 210,
+      "had_a_bigger_month": 5,
+      "paid_in_more_cash": 0,
+      "this_customers_biggest_month": "$47,684",
+      "this_customers_total_cash": "$75,800"
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Look closer",
+      "summary": "5 cash deposits at 4 branches came to $40,300. Each was under $10,000. The customer told the bank to expect no regular cash. None of the 210 similar customers paid in more cash over the six months.",
+      "innocent_explanation": "The customer may be selling belongings, or running a small business with old details on file.",
+      "questions": [
+       "Where did the cash come from, and are there receipts?",
+       "Why were different branches used?",
+       "Is anyone telling the customer what to do with this money?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T05707",
+        "date": "2026-02-16",
+        "amount": "$8,900",
+        "why": "Cash deposit at the Central branch"
+       },
+       {
+        "txn_id": "T05505",
+        "date": "2026-02-14",
+        "amount": "$8,700",
+        "why": "Cash deposit at the Hills branch"
+       },
+       {
+        "txn_id": "T06061",
+        "date": "2026-02-19",
+        "amount": "$7,850",
+        "why": "Cash deposit at the Hills branch"
+       },
+       {
+        "txn_id": "T05957",
+        "date": "2026-02-18",
+        "amount": "$7,550",
+        "why": "Cash deposit at the Harbour branch"
+       },
+       {
+        "txn_id": "T05644",
+        "date": "2026-02-15",
+        "amount": "$7,300",
+        "why": "Cash deposit at the North branch"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C020",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Look closer",
+    "summary": "5 cash deposits at 4 branches came to $43,500. Each was under $10,000. The customer told the bank to expect no regular cash. None of the 57 similar customers paid in more cash over the six months.",
+    "innocent_explanation": "The customer may be selling belongings, or running a small business with old details on file.",
+    "questions": [
+     "Where did the cash come from, and are there receipts?",
+     "Why were different branches used?",
+     "Is anyone telling the customer what to do with this money?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T04370",
+      "date": "2026-02-05",
+      "amount": "$9,650",
+      "why": "Cash deposit at the North branch"
+     },
+     {
+      "txn_id": "T04870",
+      "date": "2026-02-08",
+      "amount": "$9,500",
+      "why": "Cash deposit at the Harbour branch"
+     },
+     {
+      "txn_id": "T04624",
+      "date": "2026-02-06",
+      "amount": "$8,350",
+      "why": "Cash deposit at the Central branch"
+     },
+     {
+      "txn_id": "T04231",
+      "date": "2026-02-04",
+      "amount": "$8,000",
+      "why": "Cash deposit at the Hills branch"
+     },
+     {
+      "txn_id": "T04948",
+      "date": "2026-02-09",
+      "amount": "$8,000",
+      "why": "Cash deposit at the Hills branch"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C020",
+      "alerts": [
+       {
+        "check": "Split cash deposits",
+        "times_seen": 3,
+        "deposits_under_10000": 5,
+        "branches": 4,
+        "total": "$43,500",
+        "expected_cash_for_this_time": "$0",
+        "start": "2026-01-20",
+        "end": "2026-02-09"
+       },
+       {
+        "check": "Income far above profile",
+        "times_seen": 1,
+        "month": "2026-02",
+        "received": "$46,362",
+        "income_on_file": "$3,100",
+        "times_income": 15.0
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C020",
+      "type": "Retiree",
+      "monthly_income": "$3,100",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "I want to see each cash deposit in this period.",
+     "tool": "list_transactions",
+     "input": {
+      "start": "2026-01-20",
+      "end": "2026-02-09",
+      "kinds": [
+       "cash_deposit"
+      ]
+     },
+     "output": {
+      "found": 5,
+      "total": "$43,500",
+      "transactions": [
+       {
+        "txn_id": "T04231",
+        "date": "2026-02-04",
+        "time": "11:24",
+        "kind": "cash_deposit",
+        "amount": "$8,000",
+        "branch": "Hills"
+       },
+       {
+        "txn_id": "T04370",
+        "date": "2026-02-05",
+        "time": "10:28",
+        "kind": "cash_deposit",
+        "amount": "$9,650",
+        "branch": "North"
+       },
+       {
+        "txn_id": "T04624",
+        "date": "2026-02-06",
+        "time": "16:12",
+        "kind": "cash_deposit",
+        "amount": "$8,350",
+        "branch": "Central"
+       },
+       {
+        "txn_id": "T04870",
+        "date": "2026-02-08",
+        "time": "14:46",
+        "kind": "cash_deposit",
+        "amount": "$9,500",
+        "branch": "Harbour"
+       },
+       {
+        "txn_id": "T04948",
+        "date": "2026-02-09",
+        "time": "11:16",
+        "kind": "cash_deposit",
+        "amount": "$8,000",
+        "branch": "Hills"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Do similar customers use this much cash?",
+     "tool": "compare_with_similar",
+     "input": {},
+     "output": {
+      "type": "Retiree",
+      "other_customers": 57,
+      "had_a_bigger_month": 0,
+      "paid_in_more_cash": 0,
+      "this_customers_biggest_month": "$46,362",
+      "this_customers_total_cash": "$43,650"
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Look closer",
+      "summary": "5 cash deposits at 4 branches came to $43,500. Each was under $10,000. The customer told the bank to expect no regular cash. None of the 57 similar customers paid in more cash over the six months.",
+      "innocent_explanation": "The customer may be selling belongings, or running a small business with old details on file.",
+      "questions": [
+       "Where did the cash come from, and are there receipts?",
+       "Why were different branches used?",
+       "Is anyone telling the customer what to do with this money?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T04370",
+        "date": "2026-02-05",
+        "amount": "$9,650",
+        "why": "Cash deposit at the North branch"
+       },
+       {
+        "txn_id": "T04870",
+        "date": "2026-02-08",
+        "amount": "$9,500",
+        "why": "Cash deposit at the Harbour branch"
+       },
+       {
+        "txn_id": "T04624",
+        "date": "2026-02-06",
+        "amount": "$8,350",
+        "why": "Cash deposit at the Central branch"
+       },
+       {
+        "txn_id": "T04231",
+        "date": "2026-02-04",
+        "amount": "$8,000",
+        "why": "Cash deposit at the Hills branch"
+       },
+       {
+        "txn_id": "T04948",
+        "date": "2026-02-09",
+        "amount": "$8,000",
+        "why": "Cash deposit at the Hills branch"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C104",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Look closer",
+    "summary": "5 cash deposits at 4 branches came to $40,200. Each was under $10,000. The customer told the bank to expect no regular cash. 1 of the 37 similar customers paid in more cash over the six months.",
+    "innocent_explanation": "The customer may be selling belongings, or running a small business with old details on file.",
+    "questions": [
+     "Where did the cash come from, and are there receipts?",
+     "Why were different branches used?",
+     "Is anyone telling the customer what to do with this money?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T02681",
+      "date": "2026-01-22",
+      "amount": "$8,600",
+      "why": "Cash deposit at the Harbour branch"
+     },
+     {
+      "txn_id": "T02259",
+      "date": "2026-01-18",
+      "amount": "$8,550",
+      "why": "Cash deposit at the Hills branch"
+     },
+     {
+      "txn_id": "T02133",
+      "date": "2026-01-17",
+      "amount": "$7,800",
+      "why": "Cash deposit at the Harbour branch"
+     },
+     {
+      "txn_id": "T02520",
+      "date": "2026-01-21",
+      "amount": "$7,650",
+      "why": "Cash deposit at the Central branch"
+     },
+     {
+      "txn_id": "T02394",
+      "date": "2026-01-19",
+      "amount": "$7,600",
+      "why": "Cash deposit at the North branch"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C104",
+      "alerts": [
+       {
+        "check": "Split cash deposits",
+        "times_seen": 3,
+        "deposits_under_10000": 5,
+        "branches": 4,
+        "total": "$40,200",
+        "expected_cash_for_this_time": "$0",
+        "start": "2026-01-02",
+        "end": "2026-01-22"
+       },
+       {
+        "check": "Income far above profile",
+        "times_seen": 1,
+        "month": "2026-01",
+        "received": "$45,100",
+        "income_on_file": "$5,700",
+        "times_income": 7.9
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C104",
+      "type": "Sole trader",
+      "monthly_income": "$5,700",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "I want to see each cash deposit in this period.",
+     "tool": "list_transactions",
+     "input": {
+      "start": "2026-01-02",
+      "end": "2026-01-22",
+      "kinds": [
+       "cash_deposit"
+      ]
+     },
+     "output": {
+      "found": 5,
+      "total": "$40,200",
+      "transactions": [
+       {
+        "txn_id": "T02133",
+        "date": "2026-01-17",
+        "time": "12:58",
+        "kind": "cash_deposit",
+        "amount": "$7,800",
+        "branch": "Harbour"
+       },
+       {
+        "txn_id": "T02259",
+        "date": "2026-01-18",
+        "time": "16:11",
+        "kind": "cash_deposit",
+        "amount": "$8,550",
+        "branch": "Hills"
+       },
+       {
+        "txn_id": "T02394",
+        "date": "2026-01-19",
+        "time": "16:13",
+        "kind": "cash_deposit",
+        "amount": "$7,600",
+        "branch": "North"
+       },
+       {
+        "txn_id": "T02520",
+        "date": "2026-01-21",
+        "time": "10:48",
+        "kind": "cash_deposit",
+        "amount": "$7,650",
+        "branch": "Central"
+       },
+       {
+        "txn_id": "T02681",
+        "date": "2026-01-22",
+        "time": "16:07",
+        "kind": "cash_deposit",
+        "amount": "$8,600",
+        "branch": "Harbour"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Do similar customers use this much cash?",
+     "tool": "compare_with_similar",
+     "input": {},
+     "output": {
+      "type": "Sole trader",
+      "other_customers": 37,
+      "had_a_bigger_month": 0,
+      "paid_in_more_cash": 1,
+      "this_customers_biggest_month": "$45,100",
+      "this_customers_total_cash": "$40,400"
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Look closer",
+      "summary": "5 cash deposits at 4 branches came to $40,200. Each was under $10,000. The customer told the bank to expect no regular cash. 1 of the 37 similar customers paid in more cash over the six months.",
+      "innocent_explanation": "The customer may be selling belongings, or running a small business with old details on file.",
+      "questions": [
+       "Where did the cash come from, and are there receipts?",
+       "Why were different branches used?",
+       "Is anyone telling the customer what to do with this money?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T02681",
+        "date": "2026-01-22",
+        "amount": "$8,600",
+        "why": "Cash deposit at the Harbour branch"
+       },
+       {
+        "txn_id": "T02259",
+        "date": "2026-01-18",
+        "amount": "$8,550",
+        "why": "Cash deposit at the Hills branch"
+       },
+       {
+        "txn_id": "T02133",
+        "date": "2026-01-17",
+        "amount": "$7,800",
+        "why": "Cash deposit at the Harbour branch"
+       },
+       {
+        "txn_id": "T02520",
+        "date": "2026-01-21",
+        "amount": "$7,650",
+        "why": "Cash deposit at the Central branch"
+       },
+       {
+        "txn_id": "T02394",
+        "date": "2026-01-19",
+        "amount": "$7,600",
+        "why": "Cash deposit at the North branch"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C273",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Look closer",
+    "summary": "5 cash deposits at 4 branches came to $43,250. Each was under $10,000. The customer told the bank to expect no regular cash. None of the 64 similar customers paid in more cash over the six months.",
+    "innocent_explanation": "The customer may be selling belongings, or running a small business with old details on file.",
+    "questions": [
+     "Where did the cash come from, and are there receipts?",
+     "Why were different branches used?",
+     "Is anyone telling the customer what to do with this money?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T02583",
+      "date": "2026-01-21",
+      "amount": "$9,200",
+      "why": "Cash deposit at the Hills branch"
+     },
+     {
+      "txn_id": "T02258",
+      "date": "2026-01-18",
+      "amount": "$8,950",
+      "why": "Cash deposit at the Central branch"
+     },
+     {
+      "txn_id": "T02648",
+      "date": "2026-01-22",
+      "amount": "$8,650",
+      "why": "Cash deposit at the North branch"
+     },
+     {
+      "txn_id": "T02375",
+      "date": "2026-01-19",
+      "amount": "$8,550",
+      "why": "Cash deposit at the Harbour branch"
+     },
+     {
+      "txn_id": "T02074",
+      "date": "2026-01-17",
+      "amount": "$7,900",
+      "why": "Cash deposit at the North branch"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C273",
+      "alerts": [
+       {
+        "check": "Split cash deposits",
+        "times_seen": 4,
+        "deposits_under_10000": 5,
+        "branches": 4,
+        "total": "$43,250",
+        "expected_cash_for_this_time": "$0",
+        "start": "2026-01-02",
+        "end": "2026-01-22"
+       },
+       {
+        "check": "Income far above profile",
+        "times_seen": 2,
+        "month": "2026-01",
+        "received": "$44,974",
+        "income_on_file": "$1,900",
+        "times_income": 23.7
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C273",
+      "type": "Student",
+      "monthly_income": "$1,900",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "I want to see each cash deposit in this period.",
+     "tool": "list_transactions",
+     "input": {
+      "start": "2026-01-02",
+      "end": "2026-01-22",
+      "kinds": [
+       "cash_deposit"
+      ]
+     },
+     "output": {
+      "found": 5,
+      "total": "$43,250",
+      "transactions": [
+       {
+        "txn_id": "T02074",
+        "date": "2026-01-17",
+        "time": "09:27",
+        "kind": "cash_deposit",
+        "amount": "$7,900",
+        "branch": "North"
+       },
+       {
+        "txn_id": "T02258",
+        "date": "2026-01-18",
+        "time": "16:07",
+        "kind": "cash_deposit",
+        "amount": "$8,950",
+        "branch": "Central"
+       },
+       {
+        "txn_id": "T02375",
+        "date": "2026-01-19",
+        "time": "14:58",
+        "kind": "cash_deposit",
+        "amount": "$8,550",
+        "branch": "Harbour"
+       },
+       {
+        "txn_id": "T02583",
+        "date": "2026-01-21",
+        "time": "16:38",
+        "kind": "cash_deposit",
+        "amount": "$9,200",
+        "branch": "Hills"
+       },
+       {
+        "txn_id": "T02648",
+        "date": "2026-01-22",
+        "time": "13:44",
+        "kind": "cash_deposit",
+        "amount": "$8,650",
+        "branch": "North"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Do similar customers use this much cash?",
+     "tool": "compare_with_similar",
+     "input": {},
+     "output": {
+      "type": "Student",
+      "other_customers": 64,
+      "had_a_bigger_month": 0,
+      "paid_in_more_cash": 0,
+      "this_customers_biggest_month": "$44,974",
+      "this_customers_total_cash": "$69,650"
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Look closer",
+      "summary": "5 cash deposits at 4 branches came to $43,250. Each was under $10,000. The customer told the bank to expect no regular cash. None of the 64 similar customers paid in more cash over the six months.",
+      "innocent_explanation": "The customer may be selling belongings, or running a small business with old details on file.",
+      "questions": [
+       "Where did the cash come from, and are there receipts?",
+       "Why were different branches used?",
+       "Is anyone telling the customer what to do with this money?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T02583",
+        "date": "2026-01-21",
+        "amount": "$9,200",
+        "why": "Cash deposit at the Hills branch"
+       },
+       {
+        "txn_id": "T02258",
+        "date": "2026-01-18",
+        "amount": "$8,950",
+        "why": "Cash deposit at the Central branch"
+       },
+       {
+        "txn_id": "T02648",
+        "date": "2026-01-22",
+        "amount": "$8,650",
+        "why": "Cash deposit at the North branch"
+       },
+       {
+        "txn_id": "T02375",
+        "date": "2026-01-19",
+        "amount": "$8,550",
+        "why": "Cash deposit at the Harbour branch"
+       },
+       {
+        "txn_id": "T02074",
+        "date": "2026-01-17",
+        "amount": "$7,900",
+        "why": "Cash deposit at the North branch"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C360",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Look closer",
+    "summary": "5 cash deposits at 4 branches came to $43,000. Each was under $10,000. The customer told the bank to expect no regular cash. None of the 37 similar customers paid in more cash over the six months.",
+    "innocent_explanation": "The customer may be selling belongings, or running a small business with old details on file.",
+    "questions": [
+     "Where did the cash come from, and are there receipts?",
+     "Why were different branches used?",
+     "Is anyone telling the customer what to do with this money?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T06978",
+      "date": "2026-02-28",
+      "amount": "$9,600",
+      "why": "Cash deposit at the Central branch"
+     },
+     {
+      "txn_id": "T06606",
+      "date": "2026-02-24",
+      "amount": "$9,150",
+      "why": "Cash deposit at the Harbour branch"
+     },
+     {
+      "txn_id": "T06703",
+      "date": "2026-02-25",
+      "amount": "$9,050",
+      "why": "Cash deposit at the Hills branch"
+     },
+     {
+      "txn_id": "T07054",
+      "date": "2026-03-01",
+      "amount": "$7,650",
+      "why": "Cash deposit at the Harbour branch"
+     },
+     {
+      "txn_id": "T06799",
+      "date": "2026-02-26",
+      "amount": "$7,550",
+      "why": "Cash deposit at the North branch"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C360",
+      "alerts": [
+       {
+        "check": "Split cash deposits",
+        "times_seen": 4,
+        "deposits_under_10000": 5,
+        "branches": 4,
+        "total": "$43,000",
+        "expected_cash_for_this_time": "$0",
+        "start": "2026-02-09",
+        "end": "2026-03-01"
+       },
+       {
+        "check": "Income far above profile",
+        "times_seen": 2,
+        "month": "2026-02",
+        "received": "$44,285",
+        "income_on_file": "$9,250",
+        "times_income": 4.8
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C360",
+      "type": "Sole trader",
+      "monthly_income": "$9,250",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "I want to see each cash deposit in this period.",
+     "tool": "list_transactions",
+     "input": {
+      "start": "2026-02-09",
+      "end": "2026-03-01",
+      "kinds": [
+       "cash_deposit"
+      ]
+     },
+     "output": {
+      "found": 5,
+      "total": "$43,000",
+      "transactions": [
+       {
+        "txn_id": "T06606",
+        "date": "2026-02-24",
+        "time": "15:37",
+        "kind": "cash_deposit",
+        "amount": "$9,150",
+        "branch": "Harbour"
+       },
+       {
+        "txn_id": "T06703",
+        "date": "2026-02-25",
+        "time": "15:33",
+        "kind": "cash_deposit",
+        "amount": "$9,050",
+        "branch": "Hills"
+       },
+       {
+        "txn_id": "T06799",
+        "date": "2026-02-26",
+        "time": "15:25",
+        "kind": "cash_deposit",
+        "amount": "$7,550",
+        "branch": "North"
+       },
+       {
+        "txn_id": "T06978",
+        "date": "2026-02-28",
+        "time": "13:24",
+        "kind": "cash_deposit",
+        "amount": "$9,600",
+        "branch": "Central"
+       },
+       {
+        "txn_id": "T07054",
+        "date": "2026-03-01",
+        "time": "10:21",
+        "kind": "cash_deposit",
+        "amount": "$7,650",
+        "branch": "Harbour"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Do similar customers use this much cash?",
+     "tool": "compare_with_similar",
+     "input": {},
+     "output": {
+      "type": "Sole trader",
+      "other_customers": 37,
+      "had_a_bigger_month": 1,
+      "paid_in_more_cash": 0,
+      "this_customers_biggest_month": "$44,285",
+      "this_customers_total_cash": "$67,550"
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Look closer",
+      "summary": "5 cash deposits at 4 branches came to $43,000. Each was under $10,000. The customer told the bank to expect no regular cash. None of the 37 similar customers paid in more cash over the six months.",
+      "innocent_explanation": "The customer may be selling belongings, or running a small business with old details on file.",
+      "questions": [
+       "Where did the cash come from, and are there receipts?",
+       "Why were different branches used?",
+       "Is anyone telling the customer what to do with this money?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T06978",
+        "date": "2026-02-28",
+        "amount": "$9,600",
+        "why": "Cash deposit at the Central branch"
+       },
+       {
+        "txn_id": "T06606",
+        "date": "2026-02-24",
+        "amount": "$9,150",
+        "why": "Cash deposit at the Harbour branch"
+       },
+       {
+        "txn_id": "T06703",
+        "date": "2026-02-25",
+        "amount": "$9,050",
+        "why": "Cash deposit at the Hills branch"
+       },
+       {
+        "txn_id": "T07054",
+        "date": "2026-03-01",
+        "amount": "$7,650",
+        "why": "Cash deposit at the Harbour branch"
+       },
+       {
+        "txn_id": "T06799",
+        "date": "2026-02-26",
+        "amount": "$7,550",
+        "why": "Cash deposit at the North branch"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C374",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Look closer",
+    "summary": "5 cash deposits at 4 branches came to $43,000. Each was under $10,000. The customer told the bank to expect no regular cash. 1 of the 64 similar customers paid in more cash over the six months.",
+    "innocent_explanation": "The customer may be selling belongings, or running a small business with old details on file.",
+    "questions": [
+     "Where did the cash come from, and are there receipts?",
+     "Why were different branches used?",
+     "Is anyone telling the customer what to do with this money?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T02352",
+      "date": "2026-01-19",
+      "amount": "$9,400",
+      "why": "Cash deposit at the Harbour branch"
+     },
+     {
+      "txn_id": "T02768",
+      "date": "2026-01-23",
+      "amount": "$9,050",
+      "why": "Cash deposit at the Central branch"
+     },
+     {
+      "txn_id": "T02438",
+      "date": "2026-01-20",
+      "amount": "$8,900",
+      "why": "Cash deposit at the Hills branch"
+     },
+     {
+      "txn_id": "T02662",
+      "date": "2026-01-22",
+      "amount": "$8,250",
+      "why": "Cash deposit at the North branch"
+     },
+     {
+      "txn_id": "T02267",
+      "date": "2026-01-18",
+      "amount": "$7,400",
+      "why": "Cash deposit at the Central branch"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C374",
+      "alerts": [
+       {
+        "check": "Split cash deposits",
+        "times_seen": 3,
+        "deposits_under_10000": 5,
+        "branches": 4,
+        "total": "$43,000",
+        "expected_cash_for_this_time": "$0",
+        "start": "2026-01-03",
+        "end": "2026-01-23"
+       },
+       {
+        "check": "Income far above profile",
+        "times_seen": 1,
+        "month": "2026-01",
+        "received": "$44,068",
+        "income_on_file": "$1,300",
+        "times_income": 33.9
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C374",
+      "type": "Student",
+      "monthly_income": "$1,300",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "I want to see each cash deposit in this period.",
+     "tool": "list_transactions",
+     "input": {
+      "start": "2026-01-03",
+      "end": "2026-01-23",
+      "kinds": [
+       "cash_deposit"
+      ]
+     },
+     "output": {
+      "found": 5,
+      "total": "$43,000",
+      "transactions": [
+       {
+        "txn_id": "T02267",
+        "date": "2026-01-18",
+        "time": "16:43",
+        "kind": "cash_deposit",
+        "amount": "$7,400",
+        "branch": "Central"
+       },
+       {
+        "txn_id": "T02352",
+        "date": "2026-01-19",
+        "time": "13:36",
+        "kind": "cash_deposit",
+        "amount": "$9,400",
+        "branch": "Harbour"
+       },
+       {
+        "txn_id": "T02438",
+        "date": "2026-01-20",
+        "time": "10:47",
+        "kind": "cash_deposit",
+        "amount": "$8,900",
+        "branch": "Hills"
+       },
+       {
+        "txn_id": "T02662",
+        "date": "2026-01-22",
+        "time": "14:34",
+        "kind": "cash_deposit",
+        "amount": "$8,250",
+        "branch": "North"
+       },
+       {
+        "txn_id": "T02768",
+        "date": "2026-01-23",
+        "time": "15:28",
+        "kind": "cash_deposit",
+        "amount": "$9,050",
+        "branch": "Central"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Do similar customers use this much cash?",
+     "tool": "compare_with_similar",
+     "input": {},
+     "output": {
+      "type": "Student",
+      "other_customers": 64,
+      "had_a_bigger_month": 1,
+      "paid_in_more_cash": 1,
+      "this_customers_biggest_month": "$44,068",
+      "this_customers_total_cash": "$43,000"
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Look closer",
+      "summary": "5 cash deposits at 4 branches came to $43,000. Each was under $10,000. The customer told the bank to expect no regular cash. 1 of the 64 similar customers paid in more cash over the six months.",
+      "innocent_explanation": "The customer may be selling belongings, or running a small business with old details on file.",
+      "questions": [
+       "Where did the cash come from, and are there receipts?",
+       "Why were different branches used?",
+       "Is anyone telling the customer what to do with this money?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T02352",
+        "date": "2026-01-19",
+        "amount": "$9,400",
+        "why": "Cash deposit at the Harbour branch"
+       },
+       {
+        "txn_id": "T02768",
+        "date": "2026-01-23",
+        "amount": "$9,050",
+        "why": "Cash deposit at the Central branch"
+       },
+       {
+        "txn_id": "T02438",
+        "date": "2026-01-20",
+        "amount": "$8,900",
+        "why": "Cash deposit at the Hills branch"
+       },
+       {
+        "txn_id": "T02662",
+        "date": "2026-01-22",
+        "amount": "$8,250",
+        "why": "Cash deposit at the North branch"
+       },
+       {
+        "txn_id": "T02267",
+        "date": "2026-01-18",
+        "amount": "$7,400",
+        "why": "Cash deposit at the Central branch"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C268",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Look closer",
+    "summary": "5 cash deposits at 4 branches came to $39,600. Each was under $10,000. The customer told the bank to expect no regular cash. 2 of the 37 similar customers paid in more cash over the six months.",
+    "innocent_explanation": "The customer may be selling belongings, or running a small business with old details on file.",
+    "questions": [
+     "Where did the cash come from, and are there receipts?",
+     "Why were different branches used?",
+     "Is anyone telling the customer what to do with this money?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T08013",
+      "date": "2026-03-07",
+      "amount": "$8,650",
+      "why": "Cash deposit at the Hills branch"
+     },
+     {
+      "txn_id": "T06645",
+      "date": "2026-02-25",
+      "amount": "$8,600",
+      "why": "Cash deposit at the Central branch"
+     },
+     {
+      "txn_id": "T08654",
+      "date": "2026-03-12",
+      "amount": "$7,550",
+      "why": "Cash deposit at the North branch"
+     },
+     {
+      "txn_id": "T06150",
+      "date": "2026-02-20",
+      "amount": "$7,500",
+      "why": "Cash deposit at the North branch"
+     },
+     {
+      "txn_id": "T07222",
+      "date": "2026-03-02",
+      "amount": "$7,300",
+      "why": "Cash deposit at the Harbour branch"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C268",
+      "alerts": [
+       {
+        "check": "Split cash deposits",
+        "times_seen": 3,
+        "deposits_under_10000": 5,
+        "branches": 4,
+        "total": "$39,600",
+        "expected_cash_for_this_time": "$0",
+        "start": "2026-02-20",
+        "end": "2026-03-12"
+       },
+       {
+        "check": "Income far above profile",
+        "times_seen": 2,
+        "month": "2026-03",
+        "received": "$29,519",
+        "income_on_file": "$6,000",
+        "times_income": 4.9
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C268",
+      "type": "Sole trader",
+      "monthly_income": "$6,000",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "I want to see each cash deposit in this period.",
+     "tool": "list_transactions",
+     "input": {
+      "start": "2026-02-20",
+      "end": "2026-03-12",
+      "kinds": [
+       "cash_deposit"
+      ]
+     },
+     "output": {
+      "found": 5,
+      "total": "$39,600",
+      "transactions": [
+       {
+        "txn_id": "T06150",
+        "date": "2026-02-20",
+        "time": "15:38",
+        "kind": "cash_deposit",
+        "amount": "$7,500",
+        "branch": "North"
+       },
+       {
+        "txn_id": "T06645",
+        "date": "2026-02-25",
+        "time": "09:16",
+        "kind": "cash_deposit",
+        "amount": "$8,600",
+        "branch": "Central"
+       },
+       {
+        "txn_id": "T07222",
+        "date": "2026-03-02",
+        "time": "13:59",
+        "kind": "cash_deposit",
+        "amount": "$7,300",
+        "branch": "Harbour"
+       },
+       {
+        "txn_id": "T08013",
+        "date": "2026-03-07",
+        "time": "13:37",
+        "kind": "cash_deposit",
+        "amount": "$8,650",
+        "branch": "Hills"
+       },
+       {
+        "txn_id": "T08654",
+        "date": "2026-03-12",
+        "time": "12:51",
+        "kind": "cash_deposit",
+        "amount": "$7,550",
+        "branch": "North"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Do similar customers use this much cash?",
+     "tool": "compare_with_similar",
+     "input": {},
+     "output": {
+      "type": "Sole trader",
+      "other_customers": 37,
+      "had_a_bigger_month": 3,
+      "paid_in_more_cash": 2,
+      "this_customers_biggest_month": "$29,519",
+      "this_customers_total_cash": "$39,600"
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Look closer",
+      "summary": "5 cash deposits at 4 branches came to $39,600. Each was under $10,000. The customer told the bank to expect no regular cash. 2 of the 37 similar customers paid in more cash over the six months.",
+      "innocent_explanation": "The customer may be selling belongings, or running a small business with old details on file.",
+      "questions": [
+       "Where did the cash come from, and are there receipts?",
+       "Why were different branches used?",
+       "Is anyone telling the customer what to do with this money?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T08013",
+        "date": "2026-03-07",
+        "amount": "$8,650",
+        "why": "Cash deposit at the Hills branch"
+       },
+       {
+        "txn_id": "T06645",
+        "date": "2026-02-25",
+        "amount": "$8,600",
+        "why": "Cash deposit at the Central branch"
+       },
+       {
+        "txn_id": "T08654",
+        "date": "2026-03-12",
+        "amount": "$7,550",
+        "why": "Cash deposit at the North branch"
+       },
+       {
+        "txn_id": "T06150",
+        "date": "2026-02-20",
+        "amount": "$7,500",
+        "why": "Cash deposit at the North branch"
+       },
+       {
+        "txn_id": "T07222",
+        "date": "2026-03-02",
+        "amount": "$7,300",
+        "why": "Cash deposit at the Harbour branch"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C192",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Look closer",
+    "summary": "5 cash deposits at 4 branches came to $38,850. Each was under $10,000. The customer told the bank to expect no regular cash. 3 of the 37 similar customers paid in more cash over the six months.",
+    "innocent_explanation": "The customer may be selling belongings, or running a small business with old details on file.",
+    "questions": [
+     "Where did the cash come from, and are there receipts?",
+     "Why were different branches used?",
+     "Is anyone telling the customer what to do with this money?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T02611",
+      "date": "2026-01-22",
+      "amount": "$8,550",
+      "why": "Cash deposit at the North branch"
+     },
+     {
+      "txn_id": "T03788",
+      "date": "2026-02-01",
+      "amount": "$8,050",
+      "why": "Cash deposit at the Harbour branch"
+     },
+     {
+      "txn_id": "T04586",
+      "date": "2026-02-06",
+      "amount": "$7,650",
+      "why": "Cash deposit at the Hills branch"
+     },
+     {
+      "txn_id": "T05213",
+      "date": "2026-02-11",
+      "amount": "$7,450",
+      "why": "Cash deposit at the North branch"
+     },
+     {
+      "txn_id": "T03218",
+      "date": "2026-01-27",
+      "amount": "$7,150",
+      "why": "Cash deposit at the Central branch"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C192",
+      "alerts": [
+       {
+        "check": "Split cash deposits",
+        "times_seen": 3,
+        "deposits_under_10000": 5,
+        "branches": 4,
+        "total": "$38,850",
+        "expected_cash_for_this_time": "$0",
+        "start": "2026-01-22",
+        "end": "2026-02-11"
+       },
+       {
+        "check": "Income far above profile",
+        "times_seen": 1,
+        "month": "2026-02",
+        "received": "$31,913",
+        "income_on_file": "$8,950",
+        "times_income": 3.6
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C192",
+      "type": "Sole trader",
+      "monthly_income": "$8,950",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "I want to see each cash deposit in this period.",
+     "tool": "list_transactions",
+     "input": {
+      "start": "2026-01-22",
+      "end": "2026-02-11",
+      "kinds": [
+       "cash_deposit"
+      ]
+     },
+     "output": {
+      "found": 5,
+      "total": "$38,850",
+      "transactions": [
+       {
+        "txn_id": "T02611",
+        "date": "2026-01-22",
+        "time": "09:54",
+        "kind": "cash_deposit",
+        "amount": "$8,550",
+        "branch": "North"
+       },
+       {
+        "txn_id": "T03218",
+        "date": "2026-01-27",
+        "time": "14:26",
+        "kind": "cash_deposit",
+        "amount": "$7,150",
+        "branch": "Central"
+       },
+       {
+        "txn_id": "T03788",
+        "date": "2026-02-01",
+        "time": "13:25",
+        "kind": "cash_deposit",
+        "amount": "$8,050",
+        "branch": "Harbour"
+       },
+       {
+        "txn_id": "T04586",
+        "date": "2026-02-06",
+        "time": "14:03",
+        "kind": "cash_deposit",
+        "amount": "$7,650",
+        "branch": "Hills"
+       },
+       {
+        "txn_id": "T05213",
+        "date": "2026-02-11",
+        "time": "15:56",
+        "kind": "cash_deposit",
+        "amount": "$7,450",
+        "branch": "North"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Do similar customers use this much cash?",
+     "tool": "compare_with_similar",
+     "input": {},
+     "output": {
+      "type": "Sole trader",
+      "other_customers": 37,
+      "had_a_bigger_month": 2,
+      "paid_in_more_cash": 3,
+      "this_customers_biggest_month": "$31,913",
+      "this_customers_total_cash": "$38,850"
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Look closer",
+      "summary": "5 cash deposits at 4 branches came to $38,850. Each was under $10,000. The customer told the bank to expect no regular cash. 3 of the 37 similar customers paid in more cash over the six months.",
+      "innocent_explanation": "The customer may be selling belongings, or running a small business with old details on file.",
+      "questions": [
+       "Where did the cash come from, and are there receipts?",
+       "Why were different branches used?",
+       "Is anyone telling the customer what to do with this money?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T02611",
+        "date": "2026-01-22",
+        "amount": "$8,550",
+        "why": "Cash deposit at the North branch"
+       },
+       {
+        "txn_id": "T03788",
+        "date": "2026-02-01",
+        "amount": "$8,050",
+        "why": "Cash deposit at the Harbour branch"
+       },
+       {
+        "txn_id": "T04586",
+        "date": "2026-02-06",
+        "amount": "$7,650",
+        "why": "Cash deposit at the Hills branch"
+       },
+       {
+        "txn_id": "T05213",
+        "date": "2026-02-11",
+        "amount": "$7,450",
+        "why": "Cash deposit at the North branch"
+       },
+       {
+        "txn_id": "T03218",
+        "date": "2026-01-27",
+        "amount": "$7,150",
+        "why": "Cash deposit at the Central branch"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C193",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Look closer",
+    "summary": "3 cash deposits at 3 branches came to $25,500. Each was under $10,000. The customer told the bank to expect no regular cash. 2 of the 210 similar customers paid in more cash over the six months.",
+    "innocent_explanation": "The customer may be selling belongings, or running a small business with old details on file.",
+    "questions": [
+     "Where did the cash come from, and are there receipts?",
+     "Why were different branches used?",
+     "Is anyone telling the customer what to do with this money?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T06642",
+      "date": "2026-02-25",
+      "amount": "$8,950",
+      "why": "Cash deposit at the Central branch"
+     },
+     {
+      "txn_id": "T06761",
+      "date": "2026-02-26",
+      "amount": "$8,850",
+      "why": "Cash deposit at the Harbour branch"
+     },
+     {
+      "txn_id": "T06560",
+      "date": "2026-02-24",
+      "amount": "$7,700",
+      "why": "Cash deposit at the North branch"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C193",
+      "alerts": [
+       {
+        "check": "Split cash deposits",
+        "times_seen": 1,
+        "deposits_under_10000": 3,
+        "branches": 3,
+        "total": "$25,500",
+        "expected_cash_for_this_time": "$0",
+        "start": "2026-02-06",
+        "end": "2026-02-26"
+       },
+       {
+        "check": "Income far above profile",
+        "times_seen": 1,
+        "month": "2026-02",
+        "received": "$31,962",
+        "income_on_file": "$7,000",
+        "times_income": 4.6
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C193",
+      "type": "Employee",
+      "monthly_income": "$7,000",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "I want to see each cash deposit in this period.",
+     "tool": "list_transactions",
+     "input": {
+      "start": "2026-02-06",
+      "end": "2026-02-26",
+      "kinds": [
+       "cash_deposit"
+      ]
+     },
+     "output": {
+      "found": 3,
+      "total": "$25,500",
+      "transactions": [
+       {
+        "txn_id": "T06560",
+        "date": "2026-02-24",
+        "time": "10:58",
+        "kind": "cash_deposit",
+        "amount": "$7,700",
+        "branch": "North"
+       },
+       {
+        "txn_id": "T06642",
+        "date": "2026-02-25",
+        "time": "09:12",
+        "kind": "cash_deposit",
+        "amount": "$8,950",
+        "branch": "Central"
+       },
+       {
+        "txn_id": "T06761",
+        "date": "2026-02-26",
+        "time": "11:27",
+        "kind": "cash_deposit",
+        "amount": "$8,850",
+        "branch": "Harbour"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Do similar customers use this much cash?",
+     "tool": "compare_with_similar",
+     "input": {},
+     "output": {
+      "type": "Employee",
+      "other_customers": 210,
+      "had_a_bigger_month": 8,
+      "paid_in_more_cash": 2,
+      "this_customers_biggest_month": "$31,962",
+      "this_customers_total_cash": "$25,500"
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Look closer",
+      "summary": "3 cash deposits at 3 branches came to $25,500. Each was under $10,000. The customer told the bank to expect no regular cash. 2 of the 210 similar customers paid in more cash over the six months.",
+      "innocent_explanation": "The customer may be selling belongings, or running a small business with old details on file.",
+      "questions": [
+       "Where did the cash come from, and are there receipts?",
+       "Why were different branches used?",
+       "Is anyone telling the customer what to do with this money?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T06642",
+        "date": "2026-02-25",
+        "amount": "$8,950",
+        "why": "Cash deposit at the Central branch"
+       },
+       {
+        "txn_id": "T06761",
+        "date": "2026-02-26",
+        "amount": "$8,850",
+        "why": "Cash deposit at the Harbour branch"
+       },
+       {
+        "txn_id": "T06560",
+        "date": "2026-02-24",
+        "amount": "$7,700",
+        "why": "Cash deposit at the North branch"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C182",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Look closer",
+    "summary": "$18,000 arrived and 97% of it was sent on within two days, in 2 payments. This happened 3 times. The income on file is $6,600 a month.",
+    "innocent_explanation": "The customer may be paying bills or buying goods for family.",
+    "questions": [
+     "Is there a contract or invoice for this payment?",
+     "Who sent the money, and who received it?",
+     "Is the customer moving money for someone they met online?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T13908",
+      "date": "2026-04-27",
+      "amount": "$18,000",
+      "why": "The money that arrived"
+     },
+     {
+      "txn_id": "T14005",
+      "date": "2026-04-27",
+      "amount": "$9,655",
+      "why": "Sent on soon after"
+     },
+     {
+      "txn_id": "T14011",
+      "date": "2026-04-28",
+      "amount": "$7,823",
+      "why": "Sent on soon after"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C182",
+      "alerts": [
+       {
+        "check": "Money passed straight on",
+        "times_seen": 3,
+        "txn_id": "T13908",
+        "date": "2026-04-27",
+        "received": "$18,000",
+        "sent_within_48_hours": "$17,478",
+        "share_sent": "97%"
+       },
+       {
+        "check": "Income far above profile",
+        "times_seen": 1,
+        "month": "2026-04",
+        "received": "$24,092",
+        "income_on_file": "$6,600",
+        "times_income": 3.7
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C182",
+      "type": "Employee",
+      "monthly_income": "$6,600",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "Where did the money go after it arrived?",
+     "tool": "follow_money",
+     "input": {
+      "txn_id": "T13908",
+      "days": 2
+     },
+     "output": {
+      "payment": {
+       "txn_id": "T13908",
+       "date": "2026-04-27",
+       "time": "09:42",
+       "kind": "transfer_in",
+       "amount": "$18,000"
+      },
+      "days_followed": 2,
+      "sent_by_transfer": "$17,478",
+      "taken_as_cash": "$0",
+      "share_transferred": "97%",
+      "share_taken_as_cash": "0%",
+      "what_left": [
+       {
+        "txn_id": "T14005",
+        "date": "2026-04-27",
+        "time": "16:42",
+        "kind": "transfer_out",
+        "amount": "$9,655"
+       },
+       {
+        "txn_id": "T14011",
+        "date": "2026-04-28",
+        "time": "03:42",
+        "kind": "transfer_out",
+        "amount": "$7,823"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Was this a one-off or part of a pattern?",
+     "tool": "usual_months",
+     "input": {},
+     "output": {
+      "months": [
+       {
+        "month": "2026-01",
+        "money_in": "$6,092",
+        "money_out": "$2,749",
+        "payments_received": 2
+       },
+       {
+        "month": "2026-02",
+        "money_in": "$18,092",
+        "money_out": "$13,866",
+        "payments_received": 3
+       },
+       {
+        "month": "2026-03",
+        "money_in": "$18,838",
+        "money_out": "$11,879",
+        "payments_received": 4
+       },
+       {
+        "month": "2026-04",
+        "money_in": "$24,092",
+        "money_out": "$20,295",
+        "payments_received": 3
+       },
+       {
+        "month": "2026-05",
+        "money_in": "$6,092",
+        "money_out": "$2,820",
+        "payments_received": 2
+       },
+       {
+        "month": "2026-06",
+        "money_in": "$6,892",
+        "money_out": "$2,751",
+        "payments_received": 3
+       }
+      ]
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Look closer",
+      "summary": "$18,000 arrived and 97% of it was sent on within two days, in 2 payments. This happened 3 times. The income on file is $6,600 a month.",
+      "innocent_explanation": "The customer may be paying bills or buying goods for family.",
+      "questions": [
+       "Is there a contract or invoice for this payment?",
+       "Who sent the money, and who received it?",
+       "Is the customer moving money for someone they met online?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T13908",
+        "date": "2026-04-27",
+        "amount": "$18,000",
+        "why": "The money that arrived"
+       },
+       {
+        "txn_id": "T14005",
+        "date": "2026-04-27",
+        "amount": "$9,655",
+        "why": "Sent on soon after"
+       },
+       {
+        "txn_id": "T14011",
+        "date": "2026-04-28",
+        "amount": "$7,823",
+        "why": "Sent on soon after"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C142",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Look closer",
+    "summary": "$13,900 arrived and 97% of it was sent on within two days, in 2 payments. This happened 3 times. The income on file is $7,050 a month.",
+    "innocent_explanation": "The customer may be paying bills or buying goods for family.",
+    "questions": [
+     "Is there a contract or invoice for this payment?",
+     "Who sent the money, and who received it?",
+     "Is the customer moving money for someone they met online?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T07770",
+      "date": "2026-03-06",
+      "amount": "$13,900",
+      "why": "The money that arrived"
+     },
+     {
+      "txn_id": "T07857",
+      "date": "2026-03-06",
+      "amount": "$6,950",
+      "why": "Sent on soon after"
+     },
+     {
+      "txn_id": "T07901",
+      "date": "2026-03-07",
+      "amount": "$6,480",
+      "why": "Sent on soon after"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C142",
+      "alerts": [
+       {
+        "check": "Money passed straight on",
+        "times_seen": 3,
+        "txn_id": "T07770",
+        "date": "2026-03-06",
+        "received": "$13,900",
+        "sent_within_48_hours": "$13,430",
+        "share_sent": "97%"
+       },
+       {
+        "check": "Income far above profile",
+        "times_seen": 1,
+        "month": "2026-03",
+        "received": "$23,662",
+        "income_on_file": "$7,050",
+        "times_income": 3.4
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C142",
+      "type": "Employee",
+      "monthly_income": "$7,050",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "Where did the money go after it arrived?",
+     "tool": "follow_money",
+     "input": {
+      "txn_id": "T07770",
+      "days": 2
+     },
+     "output": {
+      "payment": {
+       "txn_id": "T07770",
+       "date": "2026-03-06",
+       "time": "09:59",
+       "kind": "transfer_in",
+       "amount": "$13,900"
+      },
+      "days_followed": 2,
+      "sent_by_transfer": "$13,430",
+      "taken_as_cash": "$0",
+      "share_transferred": "97%",
+      "share_taken_as_cash": "0%",
+      "what_left": [
+       {
+        "txn_id": "T07857",
+        "date": "2026-03-06",
+        "time": "14:59",
+        "kind": "transfer_out",
+        "amount": "$6,950"
+       },
+       {
+        "txn_id": "T07901",
+        "date": "2026-03-07",
+        "time": "02:59",
+        "kind": "transfer_out",
+        "amount": "$6,480"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Was this a one-off or part of a pattern?",
+     "tool": "usual_months",
+     "input": {},
+     "output": {
+      "months": [
+       {
+        "month": "2026-01",
+        "money_in": "$6,508",
+        "money_out": "$4,377",
+        "payments_received": 2
+       },
+       {
+        "month": "2026-02",
+        "money_in": "$17,008",
+        "money_out": "$10,525",
+        "payments_received": 3
+       },
+       {
+        "month": "2026-03",
+        "money_in": "$23,662",
+        "money_out": "$16,222",
+        "payments_received": 4
+       },
+       {
+        "month": "2026-04",
+        "money_in": "$16,108",
+        "money_out": "$11,745",
+        "payments_received": 3
+       },
+       {
+        "month": "2026-05",
+        "money_in": "$7,358",
+        "money_out": "$3,076",
+        "payments_received": 3
+       },
+       {
+        "month": "2026-06",
+        "money_in": "$6,508",
+        "money_out": "$2,311",
+        "payments_received": 2
+       }
+      ]
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Look closer",
+      "summary": "$13,900 arrived and 97% of it was sent on within two days, in 2 payments. This happened 3 times. The income on file is $7,050 a month.",
+      "innocent_explanation": "The customer may be paying bills or buying goods for family.",
+      "questions": [
+       "Is there a contract or invoice for this payment?",
+       "Who sent the money, and who received it?",
+       "Is the customer moving money for someone they met online?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T07770",
+        "date": "2026-03-06",
+        "amount": "$13,900",
+        "why": "The money that arrived"
+       },
+       {
+        "txn_id": "T07857",
+        "date": "2026-03-06",
+        "amount": "$6,950",
+        "why": "Sent on soon after"
+       },
+       {
+        "txn_id": "T07901",
+        "date": "2026-03-07",
+        "amount": "$6,480",
+        "why": "Sent on soon after"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C285",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Look closer",
+    "summary": "$21,900 arrived and 97% of it was sent on within two days, in 2 payments. This happened 3 times. The income on file is $1,750 a month.",
+    "innocent_explanation": "The customer may be paying bills or buying goods for family.",
+    "questions": [
+     "Is there a contract or invoice for this payment?",
+     "Who sent the money, and who received it?",
+     "Is the customer moving money for someone they met online?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T04345",
+      "date": "2026-02-05",
+      "amount": "$21,900",
+      "why": "The money that arrived"
+     },
+     {
+      "txn_id": "T04481",
+      "date": "2026-02-05",
+      "amount": "$13,097",
+      "why": "Sent on soon after"
+     },
+     {
+      "txn_id": "T04588",
+      "date": "2026-02-06",
+      "amount": "$8,202",
+      "why": "Sent on soon after"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C285",
+      "alerts": [
+       {
+        "check": "Money passed straight on",
+        "times_seen": 3,
+        "txn_id": "T04345",
+        "date": "2026-02-05",
+        "received": "$21,900",
+        "sent_within_48_hours": "$21,299",
+        "share_sent": "97%"
+       },
+       {
+        "check": "Income far above profile",
+        "times_seen": 3,
+        "month": "2026-02",
+        "received": "$23,572",
+        "income_on_file": "$1,750",
+        "times_income": 13.5
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C285",
+      "type": "Student",
+      "monthly_income": "$1,750",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "Where did the money go after it arrived?",
+     "tool": "follow_money",
+     "input": {
+      "txn_id": "T04345",
+      "days": 2
+     },
+     "output": {
+      "payment": {
+       "txn_id": "T04345",
+       "date": "2026-02-05",
+       "time": "09:15",
+       "kind": "transfer_in",
+       "amount": "$21,900"
+      },
+      "days_followed": 2,
+      "sent_by_transfer": "$21,299",
+      "taken_as_cash": "$0",
+      "share_transferred": "97%",
+      "share_taken_as_cash": "0%",
+      "what_left": [
+       {
+        "txn_id": "T04481",
+        "date": "2026-02-05",
+        "time": "17:15",
+        "kind": "transfer_out",
+        "amount": "$13,097"
+       },
+       {
+        "txn_id": "T04588",
+        "date": "2026-02-06",
+        "time": "14:15",
+        "kind": "transfer_out",
+        "amount": "$8,202"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Was this a one-off or part of a pattern?",
+     "tool": "usual_months",
+     "input": {},
+     "output": {
+      "months": [
+       {
+        "month": "2026-01",
+        "money_in": "$1,613",
+        "money_out": "$884",
+        "payments_received": 1
+       },
+       {
+        "month": "2026-02",
+        "money_in": "$23,572",
+        "money_out": "$22,611",
+        "payments_received": 2
+       },
+       {
+        "month": "2026-03",
+        "money_in": "$1,445",
+        "money_out": "$1,125",
+        "payments_received": 1
+       },
+       {
+        "month": "2026-04",
+        "money_in": "$19,297",
+        "money_out": "$18,453",
+        "payments_received": 2
+       },
+       {
+        "month": "2026-05",
+        "money_in": "$19,212",
+        "money_out": "$18,392",
+        "payments_received": 2
+       },
+       {
+        "month": "2026-06",
+        "money_in": "$1,425",
+        "money_out": "$684",
+        "payments_received": 1
+       }
+      ]
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Look closer",
+      "summary": "$21,900 arrived and 97% of it was sent on within two days, in 2 payments. This happened 3 times. The income on file is $1,750 a month.",
+      "innocent_explanation": "The customer may be paying bills or buying goods for family.",
+      "questions": [
+       "Is there a contract or invoice for this payment?",
+       "Who sent the money, and who received it?",
+       "Is the customer moving money for someone they met online?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T04345",
+        "date": "2026-02-05",
+        "amount": "$21,900",
+        "why": "The money that arrived"
+       },
+       {
+        "txn_id": "T04481",
+        "date": "2026-02-05",
+        "amount": "$13,097",
+        "why": "Sent on soon after"
+       },
+       {
+        "txn_id": "T04588",
+        "date": "2026-02-06",
+        "amount": "$8,202",
+        "why": "Sent on soon after"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C204",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Look closer",
+    "summary": "$22,500 arrived and 94% of it was sent on within two days, in 2 payments. This happened 2 times. The income on file is $1,300 a month.",
+    "innocent_explanation": "The customer may be paying bills or buying goods for family.",
+    "questions": [
+     "Is there a contract or invoice for this payment?",
+     "Who sent the money, and who received it?",
+     "Is the customer moving money for someone they met online?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T11071",
+      "date": "2026-04-03",
+      "amount": "$22,500",
+      "why": "The money that arrived"
+     },
+     {
+      "txn_id": "T11141",
+      "date": "2026-04-03",
+      "amount": "$13,136",
+      "why": "Sent on soon after"
+     },
+     {
+      "txn_id": "T11277",
+      "date": "2026-04-04",
+      "amount": "$8,017",
+      "why": "Sent on soon after"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C204",
+      "alerts": [
+       {
+        "check": "Money passed straight on",
+        "times_seen": 2,
+        "txn_id": "T11071",
+        "date": "2026-04-03",
+        "received": "$22,500",
+        "sent_within_48_hours": "$21,153",
+        "share_sent": "94%"
+       },
+       {
+        "check": "Income far above profile",
+        "times_seen": 2,
+        "month": "2026-04",
+        "received": "$23,541",
+        "income_on_file": "$1,300",
+        "times_income": 18.1
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C204",
+      "type": "Student",
+      "monthly_income": "$1,300",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "Where did the money go after it arrived?",
+     "tool": "follow_money",
+     "input": {
+      "txn_id": "T11071",
+      "days": 2
+     },
+     "output": {
+      "payment": {
+       "txn_id": "T11071",
+       "date": "2026-04-03",
+       "time": "09:18",
+       "kind": "transfer_in",
+       "amount": "$22,500"
+      },
+      "days_followed": 2,
+      "sent_by_transfer": "$21,153",
+      "taken_as_cash": "$0",
+      "share_transferred": "94%",
+      "share_taken_as_cash": "0%",
+      "what_left": [
+       {
+        "txn_id": "T11141",
+        "date": "2026-04-03",
+        "time": "13:18",
+        "kind": "transfer_out",
+        "amount": "$13,136"
+       },
+       {
+        "txn_id": "T11277",
+        "date": "2026-04-04",
+        "time": "12:18",
+        "kind": "transfer_out",
+        "amount": "$8,017"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Was this a one-off or part of a pattern?",
+     "tool": "usual_months",
+     "input": {},
+     "output": {
+      "months": [
+       {
+        "month": "2026-01",
+        "money_in": "$17,656",
+        "money_out": "$16,752",
+        "payments_received": 2
+       },
+       {
+        "month": "2026-02",
+        "money_in": "$1,814",
+        "money_out": "$1,045",
+        "payments_received": 2
+       },
+       {
+        "month": "2026-03",
+        "money_in": "$2,203",
+        "money_out": "$1,085",
+        "payments_received": 2
+       },
+       {
+        "month": "2026-04",
+        "money_in": "$23,541",
+        "money_out": "$22,434",
+        "payments_received": 2
+       },
+       {
+        "month": "2026-05",
+        "money_in": "$1,363",
+        "money_out": "$1,432",
+        "payments_received": 1
+       },
+       {
+        "month": "2026-06",
+        "money_in": "$1,080",
+        "money_out": "$708",
+        "payments_received": 1
+       }
+      ]
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Look closer",
+      "summary": "$22,500 arrived and 94% of it was sent on within two days, in 2 payments. This happened 2 times. The income on file is $1,300 a month.",
+      "innocent_explanation": "The customer may be paying bills or buying goods for family.",
+      "questions": [
+       "Is there a contract or invoice for this payment?",
+       "Who sent the money, and who received it?",
+       "Is the customer moving money for someone they met online?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T11071",
+        "date": "2026-04-03",
+        "amount": "$22,500",
+        "why": "The money that arrived"
+       },
+       {
+        "txn_id": "T11141",
+        "date": "2026-04-03",
+        "amount": "$13,136",
+        "why": "Sent on soon after"
+       },
+       {
+        "txn_id": "T11277",
+        "date": "2026-04-04",
+        "amount": "$8,017",
+        "why": "Sent on soon after"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C176",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Look closer",
+    "summary": "$19,800 arrived and 102% of it was sent on within two days, in 3 payments. This happened 2 times. The income on file is $2,400 a month.",
+    "innocent_explanation": "The customer may be paying bills or buying goods for family.",
+    "questions": [
+     "Is there a contract or invoice for this payment?",
+     "Who sent the money, and who received it?",
+     "Is the customer moving money for someone they met online?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T07303",
+      "date": "2026-03-03",
+      "amount": "$19,800",
+      "why": "The money that arrived"
+     },
+     {
+      "txn_id": "T07369",
+      "date": "2026-03-03",
+      "amount": "$10,704",
+      "why": "Sent on soon after"
+     },
+     {
+      "txn_id": "T07452",
+      "date": "2026-03-04",
+      "amount": "$8,644",
+      "why": "Sent on soon after"
+     },
+     {
+      "txn_id": "T07492",
+      "date": "2026-03-04",
+      "amount": "$895",
+      "why": "Sent on soon after"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C176",
+      "alerts": [
+       {
+        "check": "Money passed straight on",
+        "times_seen": 2,
+        "txn_id": "T07303",
+        "date": "2026-03-03",
+        "received": "$19,800",
+        "sent_within_48_hours": "$20,243",
+        "share_sent": "102%"
+       },
+       {
+        "check": "Income far above profile",
+        "times_seen": 2,
+        "month": "2026-03",
+        "received": "$22,016",
+        "income_on_file": "$2,400",
+        "times_income": 9.2
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C176",
+      "type": "Retiree",
+      "monthly_income": "$2,400",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "Where did the money go after it arrived?",
+     "tool": "follow_money",
+     "input": {
+      "txn_id": "T07303",
+      "days": 2
+     },
+     "output": {
+      "payment": {
+       "txn_id": "T07303",
+       "date": "2026-03-03",
+       "time": "09:14",
+       "kind": "transfer_in",
+       "amount": "$19,800"
+      },
+      "days_followed": 2,
+      "sent_by_transfer": "$20,243",
+      "taken_as_cash": "$0",
+      "share_transferred": "102%",
+      "share_taken_as_cash": "0%",
+      "what_left": [
+       {
+        "txn_id": "T07369",
+        "date": "2026-03-03",
+        "time": "13:14",
+        "kind": "transfer_out",
+        "amount": "$10,704"
+       },
+       {
+        "txn_id": "T07452",
+        "date": "2026-03-04",
+        "time": "07:14",
+        "kind": "transfer_out",
+        "amount": "$8,644"
+       },
+       {
+        "txn_id": "T07492",
+        "date": "2026-03-04",
+        "time": "11:04",
+        "kind": "transfer_out",
+        "amount": "$895"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Was this a one-off or part of a pattern?",
+     "tool": "usual_months",
+     "input": {},
+     "output": {
+      "months": [
+       {
+        "month": "2026-01",
+        "money_in": "$3,324",
+        "money_out": "$1,202",
+        "payments_received": 3
+       },
+       {
+        "month": "2026-02",
+        "money_in": "$20,116",
+        "money_out": "$18,605",
+        "payments_received": 3
+       },
+       {
+        "month": "2026-03",
+        "money_in": "$22,016",
+        "money_out": "$20,864",
+        "payments_received": 3
+       },
+       {
+        "month": "2026-04",
+        "money_in": "$2,216",
+        "money_out": "$1,501",
+        "payments_received": 2
+       },
+       {
+        "month": "2026-05",
+        "money_in": "$2,216",
+        "money_out": "$1,338",
+        "payments_received": 2
+       },
+       {
+        "month": "2026-06",
+        "money_in": "$2,216",
+        "money_out": "$1,082",
+        "payments_received": 2
+       }
+      ]
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Look closer",
+      "summary": "$19,800 arrived and 102% of it was sent on within two days, in 3 payments. This happened 2 times. The income on file is $2,400 a month.",
+      "innocent_explanation": "The customer may be paying bills or buying goods for family.",
+      "questions": [
+       "Is there a contract or invoice for this payment?",
+       "Who sent the money, and who received it?",
+       "Is the customer moving money for someone they met online?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T07303",
+        "date": "2026-03-03",
+        "amount": "$19,800",
+        "why": "The money that arrived"
+       },
+       {
+        "txn_id": "T07369",
+        "date": "2026-03-03",
+        "amount": "$10,704",
+        "why": "Sent on soon after"
+       },
+       {
+        "txn_id": "T07452",
+        "date": "2026-03-04",
+        "amount": "$8,644",
+        "why": "Sent on soon after"
+       },
+       {
+        "txn_id": "T07492",
+        "date": "2026-03-04",
+        "amount": "$895",
+        "why": "Sent on soon after"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C272",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Look closer",
+    "summary": "$15,900 arrived and 100% of it was sent on within two days, in 3 payments. This happened 2 times. The income on file is $1,600 a month.",
+    "innocent_explanation": "The customer may be paying bills or buying goods for family.",
+    "questions": [
+     "Is there a contract or invoice for this payment?",
+     "Who sent the money, and who received it?",
+     "Is the customer moving money for someone they met online?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T07769",
+      "date": "2026-03-06",
+      "amount": "$15,900",
+      "why": "The money that arrived"
+     },
+     {
+      "txn_id": "T07783",
+      "date": "2026-03-06",
+      "amount": "$584",
+      "why": "Sent on soon after"
+     },
+     {
+      "txn_id": "T07831",
+      "date": "2026-03-06",
+      "amount": "$7,417",
+      "why": "Sent on soon after"
+     },
+     {
+      "txn_id": "T07902",
+      "date": "2026-03-07",
+      "amount": "$7,898",
+      "why": "Sent on soon after"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C272",
+      "alerts": [
+       {
+        "check": "Money passed straight on",
+        "times_seen": 2,
+        "txn_id": "T07769",
+        "date": "2026-03-06",
+        "received": "$15,900",
+        "sent_within_48_hours": "$15,899",
+        "share_sent": "100%"
+       },
+       {
+        "check": "Income far above profile",
+        "times_seen": 2,
+        "month": "2026-03",
+        "received": "$17,258",
+        "income_on_file": "$1,600",
+        "times_income": 10.8
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C272",
+      "type": "Student",
+      "monthly_income": "$1,600",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "Where did the money go after it arrived?",
+     "tool": "follow_money",
+     "input": {
+      "txn_id": "T07769",
+      "days": 2
+     },
+     "output": {
+      "payment": {
+       "txn_id": "T07769",
+       "date": "2026-03-06",
+       "time": "09:49",
+       "kind": "transfer_in",
+       "amount": "$15,900"
+      },
+      "days_followed": 2,
+      "sent_by_transfer": "$15,899",
+      "taken_as_cash": "$0",
+      "share_transferred": "100%",
+      "share_taken_as_cash": "0%",
+      "what_left": [
+       {
+        "txn_id": "T07783",
+        "date": "2026-03-06",
+        "time": "11:02",
+        "kind": "transfer_out",
+        "amount": "$584"
+       },
+       {
+        "txn_id": "T07831",
+        "date": "2026-03-06",
+        "time": "13:49",
+        "kind": "transfer_out",
+        "amount": "$7,417"
+       },
+       {
+        "txn_id": "T07902",
+        "date": "2026-03-07",
+        "time": "04:49",
+        "kind": "transfer_out",
+        "amount": "$7,898"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Was this a one-off or part of a pattern?",
+     "tool": "usual_months",
+     "input": {},
+     "output": {
+      "months": [
+       {
+        "month": "2026-01",
+        "money_in": "$2,385",
+        "money_out": "$1,473",
+        "payments_received": 3
+       },
+       {
+        "month": "2026-02",
+        "money_in": "$15,374",
+        "money_out": "$14,812",
+        "payments_received": 2
+       },
+       {
+        "month": "2026-03",
+        "money_in": "$17,258",
+        "money_out": "$16,261",
+        "payments_received": 2
+       },
+       {
+        "month": "2026-04",
+        "money_in": "$1,347",
+        "money_out": "$877",
+        "payments_received": 1
+       },
+       {
+        "month": "2026-05",
+        "money_in": "$1,348",
+        "money_out": "$1,496",
+        "payments_received": 1
+       },
+       {
+        "month": "2026-06",
+        "money_in": "$1,346",
+        "money_out": "$1,107",
+        "payments_received": 1
+       }
+      ]
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Look closer",
+      "summary": "$15,900 arrived and 100% of it was sent on within two days, in 3 payments. This happened 2 times. The income on file is $1,600 a month.",
+      "innocent_explanation": "The customer may be paying bills or buying goods for family.",
+      "questions": [
+       "Is there a contract or invoice for this payment?",
+       "Who sent the money, and who received it?",
+       "Is the customer moving money for someone they met online?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T07769",
+        "date": "2026-03-06",
+        "amount": "$15,900",
+        "why": "The money that arrived"
+       },
+       {
+        "txn_id": "T07783",
+        "date": "2026-03-06",
+        "amount": "$584",
+        "why": "Sent on soon after"
+       },
+       {
+        "txn_id": "T07831",
+        "date": "2026-03-06",
+        "amount": "$7,417",
+        "why": "Sent on soon after"
+       },
+       {
+        "txn_id": "T07902",
+        "date": "2026-03-07",
+        "amount": "$7,898",
+        "why": "Sent on soon after"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C083",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Look closer",
+    "summary": "Nothing happened on the account for 130 days. Then $20,200 arrived and $5,600 was taken out as cash in 4 withdrawals.",
+    "innocent_explanation": "The customer may be back from time away and paying for something in cash.",
+    "questions": [
+     "Is the real customer using the account?",
+     "Who sent the money?",
+     "What was the cash for?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T16193",
+      "date": "2026-05-15",
+      "amount": "$20,200",
+      "why": "First activity after the silence"
+     },
+     {
+      "txn_id": "T16513",
+      "date": "2026-05-18",
+      "amount": "$1,850",
+      "why": "Cash withdrawn soon after"
+     },
+     {
+      "txn_id": "T16878",
+      "date": "2026-05-21",
+      "amount": "$1,800",
+      "why": "Cash withdrawn soon after"
+     },
+     {
+      "txn_id": "T17193",
+      "date": "2026-05-24",
+      "amount": "$950",
+      "why": "Cash withdrawn soon after"
+     },
+     {
+      "txn_id": "T17501",
+      "date": "2026-05-27",
+      "amount": "$1,000",
+      "why": "Cash withdrawn soon after"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C083",
+      "alerts": [
+       {
+        "check": "Income far above profile",
+        "times_seen": 1,
+        "month": "2026-05",
+        "received": "$20,200",
+        "income_on_file": "$2,450",
+        "times_income": 8.2
+       },
+       {
+        "check": "Quiet account wakes up",
+        "times_seen": 1,
+        "txn_id": "T16193",
+        "date": "2026-05-15",
+        "quiet_days": 130,
+        "received": "$20,200"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C083",
+      "type": "Retiree",
+      "monthly_income": "$2,450",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "The account was silent, then money arrived. What happened next?",
+     "tool": "follow_money",
+     "input": {
+      "txn_id": "T16193",
+      "days": 30
+     },
+     "output": {
+      "payment": {
+       "txn_id": "T16193",
+       "date": "2026-05-15",
+       "time": "09:26",
+       "kind": "transfer_in",
+       "amount": "$20,200"
+      },
+      "days_followed": 30,
+      "sent_by_transfer": "$0",
+      "taken_as_cash": "$5,600",
+      "share_transferred": "0%",
+      "share_taken_as_cash": "28%",
+      "what_left": [
+       {
+        "txn_id": "T16513",
+        "date": "2026-05-18",
+        "time": "09:55",
+        "kind": "cash_withdrawal",
+        "amount": "$1,850",
+        "branch": "Harbour"
+       },
+       {
+        "txn_id": "T16878",
+        "date": "2026-05-21",
+        "time": "12:22",
+        "kind": "cash_withdrawal",
+        "amount": "$1,800",
+        "branch": "Harbour"
+       },
+       {
+        "txn_id": "T17193",
+        "date": "2026-05-24",
+        "time": "11:59",
+        "kind": "cash_withdrawal",
+        "amount": "$950",
+        "branch": "Hills"
+       },
+       {
+        "txn_id": "T17501",
+        "date": "2026-05-27",
+        "time": "10:47",
+        "kind": "cash_withdrawal",
+        "amount": "$1,000",
+        "branch": "Hills"
+       }
+      ]
+     }
+    },
+    {
+     "said": "I also want to see any ordinary spending after that.",
+     "tool": "list_transactions",
+     "input": {
+      "start": "2026-05-15",
+      "end": "2026-06-14"
+     },
+     "output": {
+      "found": 5,
+      "total": "$25,800",
+      "transactions": [
+       {
+        "txn_id": "T16193",
+        "date": "2026-05-15",
+        "time": "09:26",
+        "kind": "transfer_in",
+        "amount": "$20,200"
+       },
+       {
+        "txn_id": "T16513",
+        "date": "2026-05-18",
+        "time": "09:55",
+        "kind": "cash_withdrawal",
+        "amount": "$1,850",
+        "branch": "Harbour"
+       },
+       {
+        "txn_id": "T16878",
+        "date": "2026-05-21",
+        "time": "12:22",
+        "kind": "cash_withdrawal",
+        "amount": "$1,800",
+        "branch": "Harbour"
+       },
+       {
+        "txn_id": "T17193",
+        "date": "2026-05-24",
+        "time": "11:59",
+        "kind": "cash_withdrawal",
+        "amount": "$950",
+        "branch": "Hills"
+       },
+       {
+        "txn_id": "T17501",
+        "date": "2026-05-27",
+        "time": "10:47",
+        "kind": "cash_withdrawal",
+        "amount": "$1,000",
+        "branch": "Hills"
+       }
+      ]
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Look closer",
+      "summary": "Nothing happened on the account for 130 days. Then $20,200 arrived and $5,600 was taken out as cash in 4 withdrawals.",
+      "innocent_explanation": "The customer may be back from time away and paying for something in cash.",
+      "questions": [
+       "Is the real customer using the account?",
+       "Who sent the money?",
+       "What was the cash for?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T16193",
+        "date": "2026-05-15",
+        "amount": "$20,200",
+        "why": "First activity after the silence"
+       },
+       {
+        "txn_id": "T16513",
+        "date": "2026-05-18",
+        "amount": "$1,850",
+        "why": "Cash withdrawn soon after"
+       },
+       {
+        "txn_id": "T16878",
+        "date": "2026-05-21",
+        "amount": "$1,800",
+        "why": "Cash withdrawn soon after"
+       },
+       {
+        "txn_id": "T17193",
+        "date": "2026-05-24",
+        "amount": "$950",
+        "why": "Cash withdrawn soon after"
+       },
+       {
+        "txn_id": "T17501",
+        "date": "2026-05-27",
+        "amount": "$1,000",
+        "why": "Cash withdrawn soon after"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C139",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Look closer",
+    "summary": "Nothing happened on the account for 133 days. Then $12,100 arrived and $5,350 was taken out as cash in 4 withdrawals.",
+    "innocent_explanation": "The customer may be back from time away and paying for something in cash.",
+    "questions": [
+     "Is the real customer using the account?",
+     "Who sent the money?",
+     "What was the cash for?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T16436",
+      "date": "2026-05-17",
+      "amount": "$12,100",
+      "why": "First activity after the silence"
+     },
+     {
+      "txn_id": "T16740",
+      "date": "2026-05-20",
+      "amount": "$1,550",
+      "why": "Cash withdrawn soon after"
+     },
+     {
+      "txn_id": "T17058",
+      "date": "2026-05-23",
+      "amount": "$1,050",
+      "why": "Cash withdrawn soon after"
+     },
+     {
+      "txn_id": "T17425",
+      "date": "2026-05-26",
+      "amount": "$1,250",
+      "why": "Cash withdrawn soon after"
+     },
+     {
+      "txn_id": "T17657",
+      "date": "2026-05-29",
+      "amount": "$1,500",
+      "why": "Cash withdrawn soon after"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C139",
+      "alerts": [
+       {
+        "check": "Income far above profile",
+        "times_seen": 1,
+        "month": "2026-05",
+        "received": "$12,100",
+        "income_on_file": "$2,150",
+        "times_income": 5.6
+       },
+       {
+        "check": "Quiet account wakes up",
+        "times_seen": 1,
+        "txn_id": "T16436",
+        "date": "2026-05-17",
+        "quiet_days": 133,
+        "received": "$12,100"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C139",
+      "type": "Retiree",
+      "monthly_income": "$2,150",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "The account was silent, then money arrived. What happened next?",
+     "tool": "follow_money",
+     "input": {
+      "txn_id": "T16436",
+      "days": 30
+     },
+     "output": {
+      "payment": {
+       "txn_id": "T16436",
+       "date": "2026-05-17",
+       "time": "12:17",
+       "kind": "transfer_in",
+       "amount": "$12,100"
+      },
+      "days_followed": 30,
+      "sent_by_transfer": "$0",
+      "taken_as_cash": "$5,350",
+      "share_transferred": "0%",
+      "share_taken_as_cash": "44%",
+      "what_left": [
+       {
+        "txn_id": "T16740",
+        "date": "2026-05-20",
+        "time": "09:26",
+        "kind": "cash_withdrawal",
+        "amount": "$1,550",
+        "branch": "Harbour"
+       },
+       {
+        "txn_id": "T17058",
+        "date": "2026-05-23",
+        "time": "10:48",
+        "kind": "cash_withdrawal",
+        "amount": "$1,050",
+        "branch": "Hills"
+       },
+       {
+        "txn_id": "T17425",
+        "date": "2026-05-26",
+        "time": "14:36",
+        "kind": "cash_withdrawal",
+        "amount": "$1,250",
+        "branch": "North"
+       },
+       {
+        "txn_id": "T17657",
+        "date": "2026-05-29",
+        "time": "09:03",
+        "kind": "cash_withdrawal",
+        "amount": "$1,500",
+        "branch": "Central"
+       }
+      ]
+     }
+    },
+    {
+     "said": "I also want to see any ordinary spending after that.",
+     "tool": "list_transactions",
+     "input": {
+      "start": "2026-05-17",
+      "end": "2026-06-16"
+     },
+     "output": {
+      "found": 5,
+      "total": "$17,450",
+      "transactions": [
+       {
+        "txn_id": "T16436",
+        "date": "2026-05-17",
+        "time": "12:17",
+        "kind": "transfer_in",
+        "amount": "$12,100"
+       },
+       {
+        "txn_id": "T16740",
+        "date": "2026-05-20",
+        "time": "09:26",
+        "kind": "cash_withdrawal",
+        "amount": "$1,550",
+        "branch": "Harbour"
+       },
+       {
+        "txn_id": "T17058",
+        "date": "2026-05-23",
+        "time": "10:48",
+        "kind": "cash_withdrawal",
+        "amount": "$1,050",
+        "branch": "Hills"
+       },
+       {
+        "txn_id": "T17425",
+        "date": "2026-05-26",
+        "time": "14:36",
+        "kind": "cash_withdrawal",
+        "amount": "$1,250",
+        "branch": "North"
+       },
+       {
+        "txn_id": "T17657",
+        "date": "2026-05-29",
+        "time": "09:03",
+        "kind": "cash_withdrawal",
+        "amount": "$1,500",
+        "branch": "Central"
+       }
+      ]
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Look closer",
+      "summary": "Nothing happened on the account for 133 days. Then $12,100 arrived and $5,350 was taken out as cash in 4 withdrawals.",
+      "innocent_explanation": "The customer may be back from time away and paying for something in cash.",
+      "questions": [
+       "Is the real customer using the account?",
+       "Who sent the money?",
+       "What was the cash for?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T16436",
+        "date": "2026-05-17",
+        "amount": "$12,100",
+        "why": "First activity after the silence"
+       },
+       {
+        "txn_id": "T16740",
+        "date": "2026-05-20",
+        "amount": "$1,550",
+        "why": "Cash withdrawn soon after"
+       },
+       {
+        "txn_id": "T17058",
+        "date": "2026-05-23",
+        "amount": "$1,050",
+        "why": "Cash withdrawn soon after"
+       },
+       {
+        "txn_id": "T17425",
+        "date": "2026-05-26",
+        "amount": "$1,250",
+        "why": "Cash withdrawn soon after"
+       },
+       {
+        "txn_id": "T17657",
+        "date": "2026-05-29",
+        "amount": "$1,500",
+        "why": "Cash withdrawn soon after"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C110",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Ask for documents",
+    "summary": "Most of this month's money came from one payment of $40,200. The income on file is $6,700 a month. Nothing else in the alert stands out.",
+    "innocent_explanation": "It may be a redundancy payment or an insurance payout.",
+    "questions": [
+     "Is there a letter from the organisation that paid?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T07529",
+      "date": "2026-03-04",
+      "amount": "$40,200",
+      "why": "The payment behind the alert"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C110",
+      "alerts": [
+       {
+        "check": "Income far above profile",
+        "times_seen": 1,
+        "month": "2026-03",
+        "received": "$49,476",
+        "income_on_file": "$6,700",
+        "times_income": 7.4
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C110",
+      "type": "Employee",
+      "monthly_income": "$6,700",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "Which payments made this month so large?",
+     "tool": "list_transactions",
+     "input": {
+      "start": "2026-03-01",
+      "end": "2026-03-31",
+      "kinds": [
+       "transfer_in",
+       "cash_deposit"
+      ]
+     },
+     "output": {
+      "found": 1,
+      "total": "$40,200",
+      "transactions": [
+       {
+        "txn_id": "T07529",
+        "date": "2026-03-04",
+        "time": "14:00",
+        "kind": "transfer_in",
+        "amount": "$40,200"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Is a month like this unusual for similar customers?",
+     "tool": "compare_with_similar",
+     "input": {},
+     "output": {
+      "type": "Employee",
+      "other_customers": 210,
+      "had_a_bigger_month": 3,
+      "paid_in_more_cash": 110,
+      "this_customers_biggest_month": "$49,476",
+      "this_customers_total_cash": "$100"
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Ask for documents",
+      "summary": "Most of this month's money came from one payment of $40,200. The income on file is $6,700 a month. Nothing else in the alert stands out.",
+      "innocent_explanation": "It may be a redundancy payment or an insurance payout.",
+      "questions": [
+       "Is there a letter from the organisation that paid?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T07529",
+        "date": "2026-03-04",
+        "amount": "$40,200",
+        "why": "The payment behind the alert"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C131",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Ask for documents",
+    "summary": "Most of this month's money came from one payment of $32,750. The income on file is $6,550 a month. Nothing else in the alert stands out.",
+    "innocent_explanation": "It may be a redundancy payment or an insurance payout.",
+    "questions": [
+     "Is there a letter from the organisation that paid?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T13234",
+      "date": "2026-04-20",
+      "amount": "$32,750",
+      "why": "The payment behind the alert"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C131",
+      "alerts": [
+       {
+        "check": "Income far above profile",
+        "times_seen": 1,
+        "month": "2026-04",
+        "received": "$38,796",
+        "income_on_file": "$6,550",
+        "times_income": 5.9
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C131",
+      "type": "Employee",
+      "monthly_income": "$6,550",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "Which payments made this month so large?",
+     "tool": "list_transactions",
+     "input": {
+      "start": "2026-04-01",
+      "end": "2026-04-30",
+      "kinds": [
+       "transfer_in",
+       "cash_deposit"
+      ]
+     },
+     "output": {
+      "found": 1,
+      "total": "$32,750",
+      "transactions": [
+       {
+        "txn_id": "T13234",
+        "date": "2026-04-20",
+        "time": "15:46",
+        "kind": "transfer_in",
+        "amount": "$32,750"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Is a month like this unusual for similar customers?",
+     "tool": "compare_with_similar",
+     "input": {},
+     "output": {
+      "type": "Employee",
+      "other_customers": 210,
+      "had_a_bigger_month": 6,
+      "paid_in_more_cash": 94,
+      "this_customers_biggest_month": "$38,796",
+      "this_customers_total_cash": "$300"
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Ask for documents",
+      "summary": "Most of this month's money came from one payment of $32,750. The income on file is $6,550 a month. Nothing else in the alert stands out.",
+      "innocent_explanation": "It may be a redundancy payment or an insurance payout.",
+      "questions": [
+       "Is there a letter from the organisation that paid?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T13234",
+        "date": "2026-04-20",
+        "amount": "$32,750",
+        "why": "The payment behind the alert"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C044",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Ask for documents",
+    "summary": "Most of this month's money came from one payment of $28,000. The income on file is $5,600 a month. Nothing else in the alert stands out.",
+    "innocent_explanation": "It may be a redundancy payment or an insurance payout.",
+    "questions": [
+     "Is there a letter from the organisation that paid?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T13330",
+      "date": "2026-04-21",
+      "amount": "$28,000",
+      "why": "The payment behind the alert"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C044",
+      "alerts": [
+       {
+        "check": "Income far above profile",
+        "times_seen": 1,
+        "month": "2026-04",
+        "received": "$33,170",
+        "income_on_file": "$5,600",
+        "times_income": 5.9
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C044",
+      "type": "Employee",
+      "monthly_income": "$5,600",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "Which payments made this month so large?",
+     "tool": "list_transactions",
+     "input": {
+      "start": "2026-04-01",
+      "end": "2026-04-30",
+      "kinds": [
+       "transfer_in",
+       "cash_deposit"
+      ]
+     },
+     "output": {
+      "found": 1,
+      "total": "$28,000",
+      "transactions": [
+       {
+        "txn_id": "T13330",
+        "date": "2026-04-21",
+        "time": "14:42",
+        "kind": "transfer_in",
+        "amount": "$28,000"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Is a month like this unusual for similar customers?",
+     "tool": "compare_with_similar",
+     "input": {},
+     "output": {
+      "type": "Employee",
+      "other_customers": 210,
+      "had_a_bigger_month": 7,
+      "paid_in_more_cash": 87,
+      "this_customers_biggest_month": "$33,170",
+      "this_customers_total_cash": "$350"
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Ask for documents",
+      "summary": "Most of this month's money came from one payment of $28,000. The income on file is $5,600 a month. Nothing else in the alert stands out.",
+      "innocent_explanation": "It may be a redundancy payment or an insurance payout.",
+      "questions": [
+       "Is there a letter from the organisation that paid?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T13330",
+        "date": "2026-04-21",
+        "amount": "$28,000",
+        "why": "The payment behind the alert"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C107",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Ask for documents",
+    "summary": "Most of this month's money came from one payment of $20,000. The income on file is $5,000 a month. Nothing else in the alert stands out.",
+    "innocent_explanation": "It may be a redundancy payment or an insurance payout.",
+    "questions": [
+     "Is there a letter from the organisation that paid?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T08585",
+      "date": "2026-03-11",
+      "amount": "$20,000",
+      "why": "The payment behind the alert"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C107",
+      "alerts": [
+       {
+        "check": "Income far above profile",
+        "times_seen": 1,
+        "month": "2026-03",
+        "received": "$24,616",
+        "income_on_file": "$5,000",
+        "times_income": 4.9
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C107",
+      "type": "Employee",
+      "monthly_income": "$5,000",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "Which payments made this month so large?",
+     "tool": "list_transactions",
+     "input": {
+      "start": "2026-03-01",
+      "end": "2026-03-31",
+      "kinds": [
+       "transfer_in",
+       "cash_deposit"
+      ]
+     },
+     "output": {
+      "found": 1,
+      "total": "$20,000",
+      "transactions": [
+       {
+        "txn_id": "T08585",
+        "date": "2026-03-11",
+        "time": "16:28",
+        "kind": "transfer_in",
+        "amount": "$20,000"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Is a month like this unusual for similar customers?",
+     "tool": "compare_with_similar",
+     "input": {},
+     "output": {
+      "type": "Employee",
+      "other_customers": 210,
+      "had_a_bigger_month": 9,
+      "paid_in_more_cash": 114,
+      "this_customers_biggest_month": "$24,616",
+      "this_customers_total_cash": "$0"
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Ask for documents",
+      "summary": "Most of this month's money came from one payment of $20,000. The income on file is $5,000 a month. Nothing else in the alert stands out.",
+      "innocent_explanation": "It may be a redundancy payment or an insurance payout.",
+      "questions": [
+       "Is there a letter from the organisation that paid?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T08585",
+        "date": "2026-03-11",
+        "amount": "$20,000",
+        "why": "The payment behind the alert"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C185",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Ask for documents",
+    "summary": "Most of this month's money came from one payment of $14,200. The income on file is $5,000 a month. A cash report is due for a deposit this large, whatever the reason.",
+    "innocent_explanation": "The customer may have sold a car or something else of value.",
+    "questions": [
+     "Is there proof of the sale?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T10996",
+      "date": "2026-04-02",
+      "amount": "$14,200",
+      "why": "The payment behind the alert"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C185",
+      "alerts": [
+       {
+        "check": "Income far above profile",
+        "times_seen": 1,
+        "month": "2026-04",
+        "received": "$19,266",
+        "income_on_file": "$5,000",
+        "times_income": 3.9
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C185",
+      "type": "Employee",
+      "monthly_income": "$5,000",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "Which payments made this month so large?",
+     "tool": "list_transactions",
+     "input": {
+      "start": "2026-04-01",
+      "end": "2026-04-30",
+      "kinds": [
+       "transfer_in",
+       "cash_deposit"
+      ]
+     },
+     "output": {
+      "found": 2,
+      "total": "$14,650",
+      "transactions": [
+       {
+        "txn_id": "T10996",
+        "date": "2026-04-02",
+        "time": "13:38",
+        "kind": "cash_deposit",
+        "amount": "$14,200",
+        "branch": "Central"
+       },
+       {
+        "txn_id": "T12781",
+        "date": "2026-04-16",
+        "time": "14:22",
+        "kind": "cash_deposit",
+        "amount": "$450",
+        "branch": "Harbour"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Is a month like this unusual for similar customers?",
+     "tool": "compare_with_similar",
+     "input": {},
+     "output": {
+      "type": "Employee",
+      "other_customers": 210,
+      "had_a_bigger_month": 12,
+      "paid_in_more_cash": 3,
+      "this_customers_biggest_month": "$19,266",
+      "this_customers_total_cash": "$14,650"
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Ask for documents",
+      "summary": "Most of this month's money came from one payment of $14,200. The income on file is $5,000 a month. A cash report is due for a deposit this large, whatever the reason.",
+      "innocent_explanation": "The customer may have sold a car or something else of value.",
+      "questions": [
+       "Is there proof of the sale?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T10996",
+        "date": "2026-04-02",
+        "amount": "$14,200",
+        "why": "The payment behind the alert"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C387",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Look closer",
+    "summary": "$18,957 came in during one month, in 11 payments. The income on file is $2,000 a month. 4 of the 64 similar customers had a bigger month.",
+    "innocent_explanation": "The customer may have started a new job or a small business and not told the bank.",
+    "questions": [
+     "Who sent these payments, and what were they for?",
+     "Has the customer's work changed?",
+     "Is someone else using the account?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T06113",
+      "date": "2026-02-20",
+      "amount": "$2,320",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T06269",
+      "date": "2026-02-21",
+      "amount": "$2,210",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T04874",
+      "date": "2026-02-08",
+      "amount": "$2,120",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T04886",
+      "date": "2026-02-08",
+      "amount": "$2,090",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T05160",
+      "date": "2026-02-11",
+      "amount": "$2,040",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T05513",
+      "date": "2026-02-14",
+      "amount": "$2,017",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T04306",
+      "date": "2026-02-04",
+      "amount": "$1,480",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T05598",
+      "date": "2026-02-15",
+      "amount": "$1,390",
+      "why": "One of many payments received"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C387",
+      "alerts": [
+       {
+        "check": "Income far above profile",
+        "times_seen": 1,
+        "month": "2026-02",
+        "received": "$18,957",
+        "income_on_file": "$2,000",
+        "times_income": 9.5
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C387",
+      "type": "Student",
+      "monthly_income": "$2,000",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "Which payments made this month so large?",
+     "tool": "list_transactions",
+     "input": {
+      "start": "2026-02-01",
+      "end": "2026-02-28",
+      "kinds": [
+       "transfer_in",
+       "cash_deposit"
+      ]
+     },
+     "output": {
+      "found": 11,
+      "total": "$18,957",
+      "transactions": [
+       {
+        "txn_id": "T04306",
+        "date": "2026-02-04",
+        "time": "15:50",
+        "kind": "transfer_in",
+        "amount": "$1,480"
+       },
+       {
+        "txn_id": "T04874",
+        "date": "2026-02-08",
+        "time": "15:31",
+        "kind": "transfer_in",
+        "amount": "$2,120"
+       },
+       {
+        "txn_id": "T04886",
+        "date": "2026-02-08",
+        "time": "16:34",
+        "kind": "transfer_in",
+        "amount": "$2,090"
+       },
+       {
+        "txn_id": "T05160",
+        "date": "2026-02-11",
+        "time": "11:43",
+        "kind": "transfer_in",
+        "amount": "$2,040"
+       },
+       {
+        "txn_id": "T05513",
+        "date": "2026-02-14",
+        "time": "14:13",
+        "kind": "transfer_in",
+        "amount": "$2,017"
+       },
+       {
+        "txn_id": "T05598",
+        "date": "2026-02-15",
+        "time": "10:43",
+        "kind": "transfer_in",
+        "amount": "$1,390"
+       },
+       {
+        "txn_id": "T05700",
+        "date": "2026-02-16",
+        "time": "11:11",
+        "kind": "transfer_in",
+        "amount": "$930"
+       },
+       {
+        "txn_id": "T05929",
+        "date": "2026-02-18",
+        "time": "11:32",
+        "kind": "transfer_in",
+        "amount": "$1,010"
+       },
+       {
+        "txn_id": "T06113",
+        "date": "2026-02-20",
+        "time": "11:26",
+        "kind": "transfer_in",
+        "amount": "$2,320"
+       },
+       {
+        "txn_id": "T06210",
+        "date": "2026-02-21",
+        "time": "11:29",
+        "kind": "transfer_in",
+        "amount": "$1,350"
+       },
+       {
+        "txn_id": "T06269",
+        "date": "2026-02-21",
+        "time": "15:53",
+        "kind": "transfer_in",
+        "amount": "$2,210"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Is a month like this unusual for similar customers?",
+     "tool": "compare_with_similar",
+     "input": {},
+     "output": {
+      "type": "Student",
+      "other_customers": 64,
+      "had_a_bigger_month": 4,
+      "paid_in_more_cash": 19,
+      "this_customers_biggest_month": "$18,957",
+      "this_customers_total_cash": "$550"
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Look closer",
+      "summary": "$18,957 came in during one month, in 11 payments. The income on file is $2,000 a month. 4 of the 64 similar customers had a bigger month.",
+      "innocent_explanation": "The customer may have started a new job or a small business and not told the bank.",
+      "questions": [
+       "Who sent these payments, and what were they for?",
+       "Has the customer's work changed?",
+       "Is someone else using the account?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T06113",
+        "date": "2026-02-20",
+        "amount": "$2,320",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T06269",
+        "date": "2026-02-21",
+        "amount": "$2,210",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T04874",
+        "date": "2026-02-08",
+        "amount": "$2,120",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T04886",
+        "date": "2026-02-08",
+        "amount": "$2,090",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T05160",
+        "date": "2026-02-11",
+        "amount": "$2,040",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T05513",
+        "date": "2026-02-14",
+        "amount": "$2,017",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T04306",
+        "date": "2026-02-04",
+        "amount": "$1,480",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T05598",
+        "date": "2026-02-15",
+        "amount": "$1,390",
+        "why": "One of many payments received"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C132",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Look closer",
+    "summary": "$18,561 came in during one month, in 12 payments. The income on file is $1,950 a month. 5 of the 64 similar customers had a bigger month.",
+    "innocent_explanation": "The customer may have started a new job or a small business and not told the bank.",
+    "questions": [
+     "Who sent these payments, and what were they for?",
+     "Has the customer's work changed?",
+     "Is someone else using the account?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T13426",
+      "date": "2026-04-22",
+      "amount": "$2,290",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T12446",
+      "date": "2026-04-13",
+      "amount": "$2,170",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T12457",
+      "date": "2026-04-13",
+      "amount": "$2,001",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T13405",
+      "date": "2026-04-22",
+      "amount": "$1,750",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T12895",
+      "date": "2026-04-17",
+      "amount": "$1,680",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T13448",
+      "date": "2026-04-22",
+      "amount": "$1,660",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T11796",
+      "date": "2026-04-07",
+      "amount": "$1,510",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T12097",
+      "date": "2026-04-10",
+      "amount": "$1,420",
+      "why": "One of many payments received"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C132",
+      "alerts": [
+       {
+        "check": "Income far above profile",
+        "times_seen": 1,
+        "month": "2026-04",
+        "received": "$18,561",
+        "income_on_file": "$1,950",
+        "times_income": 9.5
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C132",
+      "type": "Student",
+      "monthly_income": "$1,950",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "Which payments made this month so large?",
+     "tool": "list_transactions",
+     "input": {
+      "start": "2026-04-01",
+      "end": "2026-04-30",
+      "kinds": [
+       "transfer_in",
+       "cash_deposit"
+      ]
+     },
+     "output": {
+      "found": 12,
+      "total": "$18,561",
+      "transactions": [
+       {
+        "txn_id": "T11626",
+        "date": "2026-04-06",
+        "time": "13:00",
+        "kind": "transfer_in",
+        "amount": "$930"
+       },
+       {
+        "txn_id": "T11796",
+        "date": "2026-04-07",
+        "time": "13:42",
+        "kind": "transfer_in",
+        "amount": "$1,510"
+       },
+       {
+        "txn_id": "T12024",
+        "date": "2026-04-09",
+        "time": "11:14",
+        "kind": "transfer_in",
+        "amount": "$900"
+       },
+       {
+        "txn_id": "T12097",
+        "date": "2026-04-10",
+        "time": "09:11",
+        "kind": "transfer_in",
+        "amount": "$1,420"
+       },
+       {
+        "txn_id": "T12136",
+        "date": "2026-04-10",
+        "time": "14:03",
+        "kind": "transfer_in",
+        "amount": "$1,320"
+       },
+       {
+        "txn_id": "T12446",
+        "date": "2026-04-13",
+        "time": "11:56",
+        "kind": "transfer_in",
+        "amount": "$2,170"
+       },
+       {
+        "txn_id": "T12457",
+        "date": "2026-04-13",
+        "time": "12:36",
+        "kind": "transfer_in",
+        "amount": "$2,001"
+       },
+       {
+        "txn_id": "T12895",
+        "date": "2026-04-17",
+        "time": "16:54",
+        "kind": "transfer_in",
+        "amount": "$1,680"
+       },
+       {
+        "txn_id": "T13405",
+        "date": "2026-04-22",
+        "time": "11:28",
+        "kind": "transfer_in",
+        "amount": "$1,750"
+       },
+       {
+        "txn_id": "T13426",
+        "date": "2026-04-22",
+        "time": "13:01",
+        "kind": "transfer_in",
+        "amount": "$2,290"
+       },
+       {
+        "txn_id": "T13448",
+        "date": "2026-04-22",
+        "time": "14:43",
+        "kind": "transfer_in",
+        "amount": "$1,660"
+       },
+       {
+        "txn_id": "T13585",
+        "date": "2026-04-24",
+        "time": "10:28",
+        "kind": "transfer_in",
+        "amount": "$930"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Is a month like this unusual for similar customers?",
+     "tool": "compare_with_similar",
+     "input": {},
+     "output": {
+      "type": "Student",
+      "other_customers": 64,
+      "had_a_bigger_month": 5,
+      "paid_in_more_cash": 8,
+      "this_customers_biggest_month": "$18,561",
+      "this_customers_total_cash": "$900"
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Look closer",
+      "summary": "$18,561 came in during one month, in 12 payments. The income on file is $1,950 a month. 5 of the 64 similar customers had a bigger month.",
+      "innocent_explanation": "The customer may have started a new job or a small business and not told the bank.",
+      "questions": [
+       "Who sent these payments, and what were they for?",
+       "Has the customer's work changed?",
+       "Is someone else using the account?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T13426",
+        "date": "2026-04-22",
+        "amount": "$2,290",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T12446",
+        "date": "2026-04-13",
+        "amount": "$2,170",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T12457",
+        "date": "2026-04-13",
+        "amount": "$2,001",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T13405",
+        "date": "2026-04-22",
+        "amount": "$1,750",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T12895",
+        "date": "2026-04-17",
+        "amount": "$1,680",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T13448",
+        "date": "2026-04-22",
+        "amount": "$1,660",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T11796",
+        "date": "2026-04-07",
+        "amount": "$1,510",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T12097",
+        "date": "2026-04-10",
+        "amount": "$1,420",
+        "why": "One of many payments received"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C166",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Look closer",
+    "summary": "$16,869 came in during one month, in 11 payments. The income on file is $1,950 a month. 7 of the 64 similar customers had a bigger month.",
+    "innocent_explanation": "The customer may have started a new job or a small business and not told the bank.",
+    "questions": [
+     "Who sent these payments, and what were they for?",
+     "Has the customer's work changed?",
+     "Is someone else using the account?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T05587",
+      "date": "2026-02-15",
+      "amount": "$2,370",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T03917",
+      "date": "2026-02-02",
+      "amount": "$2,350",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T05268",
+      "date": "2026-02-12",
+      "amount": "$1,800",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T06054",
+      "date": "2026-02-19",
+      "amount": "$1,799",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T06758",
+      "date": "2026-02-26",
+      "amount": "$1,760",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T04289",
+      "date": "2026-02-04",
+      "amount": "$1,440",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T06770",
+      "date": "2026-02-26",
+      "amount": "$1,300",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T06247",
+      "date": "2026-02-21",
+      "amount": "$1,130",
+      "why": "One of many payments received"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C166",
+      "alerts": [
+       {
+        "check": "Income far above profile",
+        "times_seen": 1,
+        "month": "2026-02",
+        "received": "$16,869",
+        "income_on_file": "$1,950",
+        "times_income": 8.7
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C166",
+      "type": "Student",
+      "monthly_income": "$1,950",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "Which payments made this month so large?",
+     "tool": "list_transactions",
+     "input": {
+      "start": "2026-02-01",
+      "end": "2026-02-28",
+      "kinds": [
+       "transfer_in",
+       "cash_deposit"
+      ]
+     },
+     "output": {
+      "found": 11,
+      "total": "$16,869",
+      "transactions": [
+       {
+        "txn_id": "T03917",
+        "date": "2026-02-02",
+        "time": "11:24",
+        "kind": "transfer_in",
+        "amount": "$2,350"
+       },
+       {
+        "txn_id": "T04289",
+        "date": "2026-02-04",
+        "time": "15:16",
+        "kind": "transfer_in",
+        "amount": "$1,440"
+       },
+       {
+        "txn_id": "T04549",
+        "date": "2026-02-06",
+        "time": "11:54",
+        "kind": "transfer_in",
+        "amount": "$900"
+       },
+       {
+        "txn_id": "T04944",
+        "date": "2026-02-09",
+        "time": "10:58",
+        "kind": "transfer_in",
+        "amount": "$1,080"
+       },
+       {
+        "txn_id": "T05268",
+        "date": "2026-02-12",
+        "time": "11:34",
+        "kind": "transfer_in",
+        "amount": "$1,800"
+       },
+       {
+        "txn_id": "T05587",
+        "date": "2026-02-15",
+        "time": "10:14",
+        "kind": "transfer_in",
+        "amount": "$2,370"
+       },
+       {
+        "txn_id": "T06054",
+        "date": "2026-02-19",
+        "time": "15:00",
+        "kind": "transfer_in",
+        "amount": "$1,799"
+       },
+       {
+        "txn_id": "T06125",
+        "date": "2026-02-20",
+        "time": "12:56",
+        "kind": "transfer_in",
+        "amount": "$940"
+       },
+       {
+        "txn_id": "T06247",
+        "date": "2026-02-21",
+        "time": "14:29",
+        "kind": "transfer_in",
+        "amount": "$1,130"
+       },
+       {
+        "txn_id": "T06758",
+        "date": "2026-02-26",
+        "time": "11:12",
+        "kind": "transfer_in",
+        "amount": "$1,760"
+       },
+       {
+        "txn_id": "T06770",
+        "date": "2026-02-26",
+        "time": "12:32",
+        "kind": "transfer_in",
+        "amount": "$1,300"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Is a month like this unusual for similar customers?",
+     "tool": "compare_with_similar",
+     "input": {},
+     "output": {
+      "type": "Student",
+      "other_customers": 64,
+      "had_a_bigger_month": 7,
+      "paid_in_more_cash": 36,
+      "this_customers_biggest_month": "$16,869",
+      "this_customers_total_cash": "$0"
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Look closer",
+      "summary": "$16,869 came in during one month, in 11 payments. The income on file is $1,950 a month. 7 of the 64 similar customers had a bigger month.",
+      "innocent_explanation": "The customer may have started a new job or a small business and not told the bank.",
+      "questions": [
+       "Who sent these payments, and what were they for?",
+       "Has the customer's work changed?",
+       "Is someone else using the account?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T05587",
+        "date": "2026-02-15",
+        "amount": "$2,370",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T03917",
+        "date": "2026-02-02",
+        "amount": "$2,350",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T05268",
+        "date": "2026-02-12",
+        "amount": "$1,800",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T06054",
+        "date": "2026-02-19",
+        "amount": "$1,799",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T06758",
+        "date": "2026-02-26",
+        "amount": "$1,760",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T04289",
+        "date": "2026-02-04",
+        "amount": "$1,440",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T06770",
+        "date": "2026-02-26",
+        "amount": "$1,300",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T06247",
+        "date": "2026-02-21",
+        "amount": "$1,130",
+        "why": "One of many payments received"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C055",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Look closer",
+    "summary": "Nothing happened on the account for 116 days. Then $15,900 arrived and $6,000 was taken out as cash in 4 withdrawals.",
+    "innocent_explanation": "The customer may be back from time away and paying for something in cash.",
+    "questions": [
+     "Is the real customer using the account?",
+     "Who sent the money?",
+     "What was the cash for?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T14360",
+      "date": "2026-05-01",
+      "amount": "$15,900",
+      "why": "First activity after the silence"
+     },
+     {
+      "txn_id": "T14845",
+      "date": "2026-05-04",
+      "amount": "$950",
+      "why": "Cash withdrawn soon after"
+     },
+     {
+      "txn_id": "T15410",
+      "date": "2026-05-07",
+      "amount": "$1,650",
+      "why": "Cash withdrawn soon after"
+     },
+     {
+      "txn_id": "T15720",
+      "date": "2026-05-10",
+      "amount": "$1,750",
+      "why": "Cash withdrawn soon after"
+     },
+     {
+      "txn_id": "T16042",
+      "date": "2026-05-13",
+      "amount": "$1,650",
+      "why": "Cash withdrawn soon after"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C055",
+      "alerts": [
+       {
+        "check": "Quiet account wakes up",
+        "times_seen": 1,
+        "txn_id": "T14360",
+        "date": "2026-05-01",
+        "quiet_days": 116,
+        "received": "$15,900"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C055",
+      "type": "Employee",
+      "monthly_income": "$5,550",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "The account was silent, then money arrived. What happened next?",
+     "tool": "follow_money",
+     "input": {
+      "txn_id": "T14360",
+      "days": 30
+     },
+     "output": {
+      "payment": {
+       "txn_id": "T14360",
+       "date": "2026-05-01",
+       "time": "13:36",
+       "kind": "transfer_in",
+       "amount": "$15,900"
+      },
+      "days_followed": 30,
+      "sent_by_transfer": "$0",
+      "taken_as_cash": "$6,000",
+      "share_transferred": "0%",
+      "share_taken_as_cash": "38%",
+      "what_left": [
+       {
+        "txn_id": "T14845",
+        "date": "2026-05-04",
+        "time": "11:28",
+        "kind": "cash_withdrawal",
+        "amount": "$950",
+        "branch": "Central"
+       },
+       {
+        "txn_id": "T15410",
+        "date": "2026-05-07",
+        "time": "16:39",
+        "kind": "cash_withdrawal",
+        "amount": "$1,650",
+        "branch": "Hills"
+       },
+       {
+        "txn_id": "T15720",
+        "date": "2026-05-10",
+        "time": "14:08",
+        "kind": "cash_withdrawal",
+        "amount": "$1,750",
+        "branch": "Hills"
+       },
+       {
+        "txn_id": "T16042",
+        "date": "2026-05-13",
+        "time": "12:25",
+        "kind": "cash_withdrawal",
+        "amount": "$1,650",
+        "branch": "Hills"
+       }
+      ]
+     }
+    },
+    {
+     "said": "I also want to see any ordinary spending after that.",
+     "tool": "list_transactions",
+     "input": {
+      "start": "2026-05-01",
+      "end": "2026-05-31"
+     },
+     "output": {
+      "found": 5,
+      "total": "$21,900",
+      "transactions": [
+       {
+        "txn_id": "T14360",
+        "date": "2026-05-01",
+        "time": "13:36",
+        "kind": "transfer_in",
+        "amount": "$15,900"
+       },
+       {
+        "txn_id": "T14845",
+        "date": "2026-05-04",
+        "time": "11:28",
+        "kind": "cash_withdrawal",
+        "amount": "$950",
+        "branch": "Central"
+       },
+       {
+        "txn_id": "T15410",
+        "date": "2026-05-07",
+        "time": "16:39",
+        "kind": "cash_withdrawal",
+        "amount": "$1,650",
+        "branch": "Hills"
+       },
+       {
+        "txn_id": "T15720",
+        "date": "2026-05-10",
+        "time": "14:08",
+        "kind": "cash_withdrawal",
+        "amount": "$1,750",
+        "branch": "Hills"
+       },
+       {
+        "txn_id": "T16042",
+        "date": "2026-05-13",
+        "time": "12:25",
+        "kind": "cash_withdrawal",
+        "amount": "$1,650",
+        "branch": "Hills"
+       }
+      ]
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Look closer",
+      "summary": "Nothing happened on the account for 116 days. Then $15,900 arrived and $6,000 was taken out as cash in 4 withdrawals.",
+      "innocent_explanation": "The customer may be back from time away and paying for something in cash.",
+      "questions": [
+       "Is the real customer using the account?",
+       "Who sent the money?",
+       "What was the cash for?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T14360",
+        "date": "2026-05-01",
+        "amount": "$15,900",
+        "why": "First activity after the silence"
+       },
+       {
+        "txn_id": "T14845",
+        "date": "2026-05-04",
+        "amount": "$950",
+        "why": "Cash withdrawn soon after"
+       },
+       {
+        "txn_id": "T15410",
+        "date": "2026-05-07",
+        "amount": "$1,650",
+        "why": "Cash withdrawn soon after"
+       },
+       {
+        "txn_id": "T15720",
+        "date": "2026-05-10",
+        "amount": "$1,750",
+        "why": "Cash withdrawn soon after"
+       },
+       {
+        "txn_id": "T16042",
+        "date": "2026-05-13",
+        "amount": "$1,650",
+        "why": "Cash withdrawn soon after"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C286",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Look closer",
+    "summary": "$15,523 came in during one month, in 9 payments. The income on file is $2,050 a month. 8 of the 64 similar customers had a bigger month.",
+    "innocent_explanation": "The customer may have started a new job or a small business and not told the bank.",
+    "questions": [
+     "Who sent these payments, and what were they for?",
+     "Has the customer's work changed?",
+     "Is someone else using the account?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T13178",
+      "date": "2026-04-20",
+      "amount": "$2,390",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T13079",
+      "date": "2026-04-19",
+      "amount": "$2,230",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T13146",
+      "date": "2026-04-20",
+      "amount": "$2,200",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T13766",
+      "date": "2026-04-25",
+      "amount": "$1,750",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T13505",
+      "date": "2026-04-23",
+      "amount": "$1,643",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T11838",
+      "date": "2026-04-07",
+      "amount": "$1,590",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T13789",
+      "date": "2026-04-26",
+      "amount": "$1,360",
+      "why": "One of many payments received"
+     },
+     {
+      "txn_id": "T11947",
+      "date": "2026-04-08",
+      "amount": "$1,350",
+      "why": "One of many payments received"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C286",
+      "alerts": [
+       {
+        "check": "Income far above profile",
+        "times_seen": 1,
+        "month": "2026-04",
+        "received": "$15,523",
+        "income_on_file": "$2,050",
+        "times_income": 7.6
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C286",
+      "type": "Student",
+      "monthly_income": "$2,050",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "Which payments made this month so large?",
+     "tool": "list_transactions",
+     "input": {
+      "start": "2026-04-01",
+      "end": "2026-04-30",
+      "kinds": [
+       "transfer_in",
+       "cash_deposit"
+      ]
+     },
+     "output": {
+      "found": 9,
+      "total": "$15,523",
+      "transactions": [
+       {
+        "txn_id": "T11838",
+        "date": "2026-04-07",
+        "time": "15:30",
+        "kind": "transfer_in",
+        "amount": "$1,590"
+       },
+       {
+        "txn_id": "T11947",
+        "date": "2026-04-08",
+        "time": "14:31",
+        "kind": "transfer_in",
+        "amount": "$1,350"
+       },
+       {
+        "txn_id": "T12209",
+        "date": "2026-04-11",
+        "time": "11:28",
+        "kind": "transfer_in",
+        "amount": "$1,010"
+       },
+       {
+        "txn_id": "T13079",
+        "date": "2026-04-19",
+        "time": "13:40",
+        "kind": "transfer_in",
+        "amount": "$2,230"
+       },
+       {
+        "txn_id": "T13146",
+        "date": "2026-04-20",
+        "time": "09:42",
+        "kind": "transfer_in",
+        "amount": "$2,200"
+       },
+       {
+        "txn_id": "T13178",
+        "date": "2026-04-20",
+        "time": "12:11",
+        "kind": "transfer_in",
+        "amount": "$2,390"
+       },
+       {
+        "txn_id": "T13505",
+        "date": "2026-04-23",
+        "time": "10:27",
+        "kind": "transfer_in",
+        "amount": "$1,643"
+       },
+       {
+        "txn_id": "T13766",
+        "date": "2026-04-25",
+        "time": "16:48",
+        "kind": "transfer_in",
+        "amount": "$1,750"
+       },
+       {
+        "txn_id": "T13789",
+        "date": "2026-04-26",
+        "time": "09:14",
+        "kind": "transfer_in",
+        "amount": "$1,360"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Is a month like this unusual for similar customers?",
+     "tool": "compare_with_similar",
+     "input": {},
+     "output": {
+      "type": "Student",
+      "other_customers": 64,
+      "had_a_bigger_month": 8,
+      "paid_in_more_cash": 36,
+      "this_customers_biggest_month": "$15,523",
+      "this_customers_total_cash": "$0"
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Look closer",
+      "summary": "$15,523 came in during one month, in 9 payments. The income on file is $2,050 a month. 8 of the 64 similar customers had a bigger month.",
+      "innocent_explanation": "The customer may have started a new job or a small business and not told the bank.",
+      "questions": [
+       "Who sent these payments, and what were they for?",
+       "Has the customer's work changed?",
+       "Is someone else using the account?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T13178",
+        "date": "2026-04-20",
+        "amount": "$2,390",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T13079",
+        "date": "2026-04-19",
+        "amount": "$2,230",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T13146",
+        "date": "2026-04-20",
+        "amount": "$2,200",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T13766",
+        "date": "2026-04-25",
+        "amount": "$1,750",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T13505",
+        "date": "2026-04-23",
+        "amount": "$1,643",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T11838",
+        "date": "2026-04-07",
+        "amount": "$1,590",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T13789",
+        "date": "2026-04-26",
+        "amount": "$1,360",
+        "why": "One of many payments received"
+       },
+       {
+        "txn_id": "T11947",
+        "date": "2026-04-08",
+        "amount": "$1,350",
+        "why": "One of many payments received"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C056",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Look closer",
+    "summary": "Nothing happened on the account for 114 days. Then $14,100 arrived and $5,400 was taken out as cash in 4 withdrawals.",
+    "innocent_explanation": "The customer may be back from time away and paying for something in cash.",
+    "questions": [
+     "Is the real customer using the account?",
+     "Who sent the money?",
+     "What was the cash for?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T13970",
+      "date": "2026-04-27",
+      "amount": "$14,100",
+      "why": "First activity after the silence"
+     },
+     {
+      "txn_id": "T14226",
+      "date": "2026-04-30",
+      "amount": "$1,300",
+      "why": "Cash withdrawn soon after"
+     },
+     {
+      "txn_id": "T14641",
+      "date": "2026-05-03",
+      "amount": "$1,400",
+      "why": "Cash withdrawn soon after"
+     },
+     {
+      "txn_id": "T15158",
+      "date": "2026-05-06",
+      "amount": "$1,700",
+      "why": "Cash withdrawn soon after"
+     },
+     {
+      "txn_id": "T15561",
+      "date": "2026-05-09",
+      "amount": "$1,000",
+      "why": "Cash withdrawn soon after"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C056",
+      "alerts": [
+       {
+        "check": "Quiet account wakes up",
+        "times_seen": 1,
+        "txn_id": "T13970",
+        "date": "2026-04-27",
+        "quiet_days": 114,
+        "received": "$14,100"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C056",
+      "type": "Employee",
+      "monthly_income": "$4,800",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "The account was silent, then money arrived. What happened next?",
+     "tool": "follow_money",
+     "input": {
+      "txn_id": "T13970",
+      "days": 30
+     },
+     "output": {
+      "payment": {
+       "txn_id": "T13970",
+       "date": "2026-04-27",
+       "time": "14:08",
+       "kind": "transfer_in",
+       "amount": "$14,100"
+      },
+      "days_followed": 30,
+      "sent_by_transfer": "$0",
+      "taken_as_cash": "$5,400",
+      "share_transferred": "0%",
+      "share_taken_as_cash": "38%",
+      "what_left": [
+       {
+        "txn_id": "T14226",
+        "date": "2026-04-30",
+        "time": "10:09",
+        "kind": "cash_withdrawal",
+        "amount": "$1,300",
+        "branch": "Harbour"
+       },
+       {
+        "txn_id": "T14641",
+        "date": "2026-05-03",
+        "time": "10:17",
+        "kind": "cash_withdrawal",
+        "amount": "$1,400",
+        "branch": "North"
+       },
+       {
+        "txn_id": "T15158",
+        "date": "2026-05-06",
+        "time": "10:19",
+        "kind": "cash_withdrawal",
+        "amount": "$1,700",
+        "branch": "Harbour"
+       },
+       {
+        "txn_id": "T15561",
+        "date": "2026-05-09",
+        "time": "09:46",
+        "kind": "cash_withdrawal",
+        "amount": "$1,000",
+        "branch": "North"
+       }
+      ]
+     }
+    },
+    {
+     "said": "I also want to see any ordinary spending after that.",
+     "tool": "list_transactions",
+     "input": {
+      "start": "2026-04-27",
+      "end": "2026-05-27"
+     },
+     "output": {
+      "found": 5,
+      "total": "$19,500",
+      "transactions": [
+       {
+        "txn_id": "T13970",
+        "date": "2026-04-27",
+        "time": "14:08",
+        "kind": "transfer_in",
+        "amount": "$14,100"
+       },
+       {
+        "txn_id": "T14226",
+        "date": "2026-04-30",
+        "time": "10:09",
+        "kind": "cash_withdrawal",
+        "amount": "$1,300",
+        "branch": "Harbour"
+       },
+       {
+        "txn_id": "T14641",
+        "date": "2026-05-03",
+        "time": "10:17",
+        "kind": "cash_withdrawal",
+        "amount": "$1,400",
+        "branch": "North"
+       },
+       {
+        "txn_id": "T15158",
+        "date": "2026-05-06",
+        "time": "10:19",
+        "kind": "cash_withdrawal",
+        "amount": "$1,700",
+        "branch": "Harbour"
+       },
+       {
+        "txn_id": "T15561",
+        "date": "2026-05-09",
+        "time": "09:46",
+        "kind": "cash_withdrawal",
+        "amount": "$1,000",
+        "branch": "North"
+       }
+      ]
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Look closer",
+      "summary": "Nothing happened on the account for 114 days. Then $14,100 arrived and $5,400 was taken out as cash in 4 withdrawals.",
+      "innocent_explanation": "The customer may be back from time away and paying for something in cash.",
+      "questions": [
+       "Is the real customer using the account?",
+       "Who sent the money?",
+       "What was the cash for?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T13970",
+        "date": "2026-04-27",
+        "amount": "$14,100",
+        "why": "First activity after the silence"
+       },
+       {
+        "txn_id": "T14226",
+        "date": "2026-04-30",
+        "amount": "$1,300",
+        "why": "Cash withdrawn soon after"
+       },
+       {
+        "txn_id": "T14641",
+        "date": "2026-05-03",
+        "amount": "$1,400",
+        "why": "Cash withdrawn soon after"
+       },
+       {
+        "txn_id": "T15158",
+        "date": "2026-05-06",
+        "amount": "$1,700",
+        "why": "Cash withdrawn soon after"
+       },
+       {
+        "txn_id": "T15561",
+        "date": "2026-05-09",
+        "amount": "$1,000",
+        "why": "Cash withdrawn soon after"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C225",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Likely explained",
+    "summary": "Nothing happened on the account for 120 days. Then $9,600 arrived. No cash was taken out, and the activity after it looks like normal card spending.",
+    "innocent_explanation": "The customer may be back from overseas and using their own savings.",
+    "questions": [
+     "Did the money come from an account in the customer's own name?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T14830",
+      "date": "2026-05-04",
+      "amount": "$9,600",
+      "why": "First activity after the silence"
+     },
+     {
+      "txn_id": "T15319",
+      "date": "2026-05-07",
+      "amount": "$54",
+      "why": "Ordinary card spending"
+     },
+     {
+      "txn_id": "T16027",
+      "date": "2026-05-13",
+      "amount": "$69",
+      "why": "Ordinary card spending"
+     },
+     {
+      "txn_id": "T16668",
+      "date": "2026-05-19",
+      "amount": "$134",
+      "why": "Ordinary card spending"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C225",
+      "alerts": [
+       {
+        "check": "Quiet account wakes up",
+        "times_seen": 1,
+        "txn_id": "T14830",
+        "date": "2026-05-04",
+        "quiet_days": 120,
+        "received": "$9,600"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C225",
+      "type": "Employee",
+      "monthly_income": "$7,200",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "The account was silent, then money arrived. What happened next?",
+     "tool": "follow_money",
+     "input": {
+      "txn_id": "T14830",
+      "days": 30
+     },
+     "output": {
+      "payment": {
+       "txn_id": "T14830",
+       "date": "2026-05-04",
+       "time": "10:39",
+       "kind": "transfer_in",
+       "amount": "$9,600"
+      },
+      "days_followed": 30,
+      "sent_by_transfer": "$0",
+      "taken_as_cash": "$0",
+      "share_transferred": "0%",
+      "share_taken_as_cash": "0%",
+      "what_left": []
+     }
+    },
+    {
+     "said": "I also want to see any ordinary spending after that.",
+     "tool": "list_transactions",
+     "input": {
+      "start": "2026-05-04",
+      "end": "2026-06-03"
+     },
+     "output": {
+      "found": 6,
+      "total": "$10,173",
+      "transactions": [
+       {
+        "txn_id": "T14830",
+        "date": "2026-05-04",
+        "time": "10:39",
+        "kind": "transfer_in",
+        "amount": "$9,600"
+       },
+       {
+        "txn_id": "T15319",
+        "date": "2026-05-07",
+        "time": "11:32",
+        "kind": "card_purchase",
+        "amount": "$54"
+       },
+       {
+        "txn_id": "T16027",
+        "date": "2026-05-13",
+        "time": "10:57",
+        "kind": "card_purchase",
+        "amount": "$69"
+       },
+       {
+        "txn_id": "T16668",
+        "date": "2026-05-19",
+        "time": "11:56",
+        "kind": "card_purchase",
+        "amount": "$134"
+       },
+       {
+        "txn_id": "T17280",
+        "date": "2026-05-25",
+        "time": "11:44",
+        "kind": "card_purchase",
+        "amount": "$175"
+       },
+       {
+        "txn_id": "T17941",
+        "date": "2026-05-31",
+        "time": "14:09",
+        "kind": "card_purchase",
+        "amount": "$141"
+       }
+      ]
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Likely explained",
+      "summary": "Nothing happened on the account for 120 days. Then $9,600 arrived. No cash was taken out, and the activity after it looks like normal card spending.",
+      "innocent_explanation": "The customer may be back from overseas and using their own savings.",
+      "questions": [
+       "Did the money come from an account in the customer's own name?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T14830",
+        "date": "2026-05-04",
+        "amount": "$9,600",
+        "why": "First activity after the silence"
+       },
+       {
+        "txn_id": "T15319",
+        "date": "2026-05-07",
+        "amount": "$54",
+        "why": "Ordinary card spending"
+       },
+       {
+        "txn_id": "T16027",
+        "date": "2026-05-13",
+        "amount": "$69",
+        "why": "Ordinary card spending"
+       },
+       {
+        "txn_id": "T16668",
+        "date": "2026-05-19",
+        "amount": "$134",
+        "why": "Ordinary card spending"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  },
+  {
+   "customer_id": "C238",
+   "status": "Ready for a person to decide",
+   "note": {
+    "recommendation": "Likely explained",
+    "summary": "Nothing happened on the account for 123 days. Then $7,200 arrived. No cash was taken out, and the activity after it looks like normal card spending.",
+    "innocent_explanation": "The customer may be back from overseas and using their own savings.",
+    "questions": [
+     "Did the money come from an account in the customer's own name?"
+    ],
+    "evidence": [
+     {
+      "txn_id": "T15150",
+      "date": "2026-05-06",
+      "amount": "$7,200",
+      "why": "First activity after the silence"
+     },
+     {
+      "txn_id": "T15628",
+      "date": "2026-05-09",
+      "amount": "$145",
+      "why": "Ordinary card spending"
+     },
+     {
+      "txn_id": "T16198",
+      "date": "2026-05-15",
+      "amount": "$76",
+      "why": "Ordinary card spending"
+     },
+     {
+      "txn_id": "T16881",
+      "date": "2026-05-21",
+      "amount": "$170",
+      "why": "Ordinary card spending"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "said": "I will start with the reason for the alert.",
+     "tool": "read_alert",
+     "input": {},
+     "output": {
+      "customer": "C238",
+      "alerts": [
+       {
+        "check": "Quiet account wakes up",
+        "times_seen": 1,
+        "txn_id": "T15150",
+        "date": "2026-05-06",
+        "quiet_days": 123,
+        "received": "$7,200"
+       }
+      ]
+     }
+    },
+    {
+     "said": "Next, what is normal for this customer?",
+     "tool": "read_profile",
+     "input": {},
+     "output": {
+      "customer": "C238",
+      "type": "Employee",
+      "monthly_income": "$7,050",
+      "expected_monthly_cash": "$0"
+     }
+    },
+    {
+     "said": "The account was silent, then money arrived. What happened next?",
+     "tool": "follow_money",
+     "input": {
+      "txn_id": "T15150",
+      "days": 30
+     },
+     "output": {
+      "payment": {
+       "txn_id": "T15150",
+       "date": "2026-05-06",
+       "time": "09:50",
+       "kind": "transfer_in",
+       "amount": "$7,200"
+      },
+      "days_followed": 30,
+      "sent_by_transfer": "$0",
+      "taken_as_cash": "$0",
+      "share_transferred": "0%",
+      "share_taken_as_cash": "0%",
+      "what_left": []
+     }
+    },
+    {
+     "said": "I also want to see any ordinary spending after that.",
+     "tool": "list_transactions",
+     "input": {
+      "start": "2026-05-06",
+      "end": "2026-06-05"
+     },
+     "output": {
+      "found": 6,
+      "total": "$7,863",
+      "transactions": [
+       {
+        "txn_id": "T15150",
+        "date": "2026-05-06",
+        "time": "09:50",
+        "kind": "transfer_in",
+        "amount": "$7,200"
+       },
+       {
+        "txn_id": "T15628",
+        "date": "2026-05-09",
+        "time": "15:00",
+        "kind": "card_purchase",
+        "amount": "$145"
+       },
+       {
+        "txn_id": "T16198",
+        "date": "2026-05-15",
+        "time": "10:21",
+        "kind": "card_purchase",
+        "amount": "$76"
+       },
+       {
+        "txn_id": "T16881",
+        "date": "2026-05-21",
+        "time": "12:33",
+        "kind": "card_purchase",
+        "amount": "$170"
+       },
+       {
+        "txn_id": "T17553",
+        "date": "2026-05-27",
+        "time": "16:43",
+        "kind": "card_purchase",
+        "amount": "$157"
+       },
+       {
+        "txn_id": "T18274",
+        "date": "2026-06-02",
+        "time": "14:46",
+        "kind": "card_purchase",
+        "amount": "$116"
+       }
+      ]
+     }
+    },
+    {
+     "said": "I have enough to hand this to a person.",
+     "tool": "submit_note",
+     "input": {
+      "recommendation": "Likely explained",
+      "summary": "Nothing happened on the account for 123 days. Then $7,200 arrived. No cash was taken out, and the activity after it looks like normal card spending.",
+      "innocent_explanation": "The customer may be back from overseas and using their own savings.",
+      "questions": [
+       "Did the money come from an account in the customer's own name?"
+      ],
+      "evidence": [
+       {
+        "txn_id": "T15150",
+        "date": "2026-05-06",
+        "amount": "$7,200",
+        "why": "First activity after the silence"
+       },
+       {
+        "txn_id": "T15628",
+        "date": "2026-05-09",
+        "amount": "$145",
+        "why": "Ordinary card spending"
+       },
+       {
+        "txn_id": "T16198",
+        "date": "2026-05-15",
+        "amount": "$76",
+        "why": "Ordinary card spending"
+       },
+       {
+        "txn_id": "T16881",
+        "date": "2026-05-21",
+        "amount": "$170",
+        "why": "Ordinary card spending"
+       }
+      ]
+     },
+     "problems": []
+    }
+   ],
+   "fixes": 0
+  }
+ ]
+}

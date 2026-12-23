@@ -1,0 +1,10 @@
+story,needs_review,customers,right_when_seen,right_when_hidden,forest_right_when_hidden
+Back from overseas,0,40,40,0,40
+House deposit,0,60,60,0,1
+Money passed straight on,1,120,120,0,1
+Income far above profile,1,80,80,18,31
+Quiet account wakes up,1,80,80,52,0
+Split cash deposits,1,160,160,156,160
+Redundancy or insurance payout,0,80,80,80,59
+Slow split deposits,1,40,40,40,40
+Sold a car for cash,0,24,24,24,24

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AML alert review agent | Case room</title>
+<style>
+:root{color-scheme:dark;--bg:#071421;--panel:#0f2336;--raise:#16304a;--line:#214059;--ink:#eef5fb;--soft:#a9c0d3;--dim:#7f9ab0;
+--look:#e76624;--docs:#338ced;--fine:#00a888;--gold:#ffd43b;--in:#338ced;--out:#e76624;--muted:#4b6a84}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 520px at 82% -8%,#12395c 0,transparent 70%),var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2,h3,p{margin:0}.wrap{max-width:1400px;margin:auto;padding:0 28px}
+header{padding:38px 0 26px}.head{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center}
+h1{font-size:clamp(32px,4.3vw,60px);line-height:1.02;letter-spacing:-.035em;font-weight:700;max-width:12em}
+#lead{color:var(--soft);font-size:17px;margin-top:16px}.hint{color:var(--dim);font-size:14px}
+
+
+@keyframes grow{from{transform:scaleY(0)}}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.filters{position:sticky;top:0;z-index:5;background:#071421ee;backdrop-filter:blur(8px);border-block:1px solid var(--line)}
+.filters .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block:12px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:7px 14px;font-size:14px;color:var(--soft);transition:.15s}
+.chip:hover{border-color:var(--soft);color:var(--ink)}.chip[aria-pressed=true]{background:var(--ink);color:#0b1b2a;border-color:var(--ink);font-weight:600}
+.dot{width:10px;height:10px;border-radius:3px;flex:none;display:inline-block}
+select,input[type=search]{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:14px}input[type=search]{width:132px}
+.filters .end{margin-left:auto;display:flex;align-items:center;gap:12px;color:var(--soft);font-size:14px}
+.link{background:none;border:0;color:#8cc4ff;padding:4px;text-decoration:underline;text-underline-offset:3px}
+main{padding:22px 0 10px}.row{display:grid;gap:16px;margin-bottom:16px}.k5{grid-template-columns:repeat(5,1fr)}.k3{grid-template-columns:1.15fr 1fr 1.25fr}.k2{grid-template-columns:1fr 1.25fr}.case{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);align-items:start}
+.panel{background:linear-gradient(180deg,#122a40,var(--panel) 55%);border:1px solid var(--line);border-radius:14px;padding:20px 22px;min-width:0}
+.panel h2{font-size:18px;letter-spacing:-.01em}.panel>p{color:var(--soft);font-size:14px;margin:2px 0 14px}
+.kpi{padding:16px 18px}.kpi small{color:var(--soft);font-size:13.5px;display:block}.kpi b{display:block;font-size:clamp(25px,2.5vw,36px);letter-spacing:-.03em;line-height:1.15;margin-top:4px}.kpi i{font-style:normal;color:var(--dim);font-size:12.5px}
+.top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+
+
+.off{opacity:.32}svg text{fill:var(--soft);font-size:12.5px}svg .big{fill:var(--ink);font-weight:700}
+.mark{cursor:pointer;transition:opacity .2s}.mark:hover{filter:brightness(1.18)}
+
+.key{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:13px;color:var(--soft)}.key span{display:inline-flex;align-items:center;gap:7px}
+.switch{display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:4px;font-weight:600}.switch i{width:42px;height:24px;border-radius:99px;background:var(--muted);position:relative;transition:.2s}.switch i:after{content:"";position:absolute;inset:3px auto 3px 3px;width:18px;border-radius:50%;background:#fff;transition:.2s}.switch[aria-checked=true] i{background:var(--gold)}.switch[aria-checked=true] i:after{left:21px;background:#0b1b2a}
+
+.scroll{overflow:auto;max-height:560px;margin:0 -6px;scrollbar-color:var(--muted) transparent}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th{color:var(--soft);font-weight:600;text-align:left;font-size:13px;position:sticky;top:0;background:#11283d;z-index:1}th,td{padding:9px 8px;border-bottom:1px solid #1b3850}.n{text-align:right;white-space:nowrap}
+.tags{display:inline-flex;gap:4px;vertical-align:-1px}
+#case .meta{color:var(--soft);font-size:14px}.nav button,#reveal{background:var(--raise);border:1px solid var(--line);border-radius:8px;padding:7px 13px}.nav button:hover,#reveal:hover{border-color:var(--soft)}
+
+
+
+details{margin-top:14px;color:var(--soft)}summary{cursor:pointer;color:#8cc4ff}details p{margin:8px 0}
+#tip{position:fixed;pointer-events:none;background:#eef5fb;color:#0b1b2a;font-size:13px;line-height:1.35;padding:8px 11px;border-radius:8px;box-shadow:0 8px 26px #0008;z-index:20;max-width:270px;opacity:0;transition:opacity .12s}#tip b{display:block;font-size:15px}
+footer{color:var(--soft);font-size:14px;padding:6px 0 36px}
+/* This project */
+.badge{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:6px 14px;font-size:14px;margin-top:20px}
+.try{background:linear-gradient(180deg,#122a40,var(--panel) 55%);border:1px solid var(--line);border-radius:18px;padding:22px 24px}.try h2{font-size:21px;letter-spacing:-.015em;line-height:1.3}.try svg{display:block;width:100%;height:auto;margin:10px 0 4px}
+.try rect{transform-box:fill-box;transform-origin:50% 100%;animation:grow .8s cubic-bezier(.2,.7,.2,1) backwards}.try .down{transform-origin:50% 0}
+.choose{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.choose button{border:1px solid var(--line);background:var(--raise);border-radius:10px;padding:10px 8px;font-size:14.5px;font-weight:600;transition:.15s}.choose button:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,var(--raise))}.choose button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--t,#fff)}
+.room{grid-template-columns:minmax(0,250px) minmax(0,1.1fr) minmax(0,1fr)}.two{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+#list{max-height:745px;overflow:auto;margin:10px -8px 0;scrollbar-color:var(--muted) transparent}#list button{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;width:100%;background:none;border:0;border-radius:9px;padding:8px;text-align:left;font-size:14px}#list button:hover{background:#ffffff0a}#list button[aria-current=true]{background:#1b4266}#list small{color:var(--dim);font-size:12.5px;text-align:right}#list b{font-size:15px}#list em{display:block;font-style:normal;color:var(--soft);font-size:12.5px;line-height:1.3}
+.tick{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--muted);display:inline-block}.tick.on{background:var(--gold);border-color:var(--gold)}
+.id{font-size:26px;font-weight:700;letter-spacing:-.02em}.meta{color:var(--soft);font-size:14px}
+.steps{list-style:none;margin:16px 0 0;padding:0}.steps>li{position:relative;padding:0 0 16px 38px;animation:in .35s}.steps>li:before{content:attr(data-n);position:absolute;left:0;top:0;width:25px;height:25px;border-radius:50%;background:var(--raise);border:1px solid var(--muted);display:grid;place-items:center;font-size:12.5px;font-weight:700}.steps>li:not(:last-child):after{content:"";position:absolute;left:12px;top:29px;bottom:3px;width:1px;background:var(--line)}
+.steps>li.ok:before{background:var(--fine);border-color:var(--fine);content:"✓"}.steps>li.bad:before{background:var(--look);border-color:var(--look);content:"!"}
+.steps q{quotes:none;font-weight:600}.steps p{color:var(--soft);font-size:14px;margin-top:2px}.steps details{margin-top:4px;font-size:13px}.steps pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#071421;border:1px solid var(--line);border-radius:8px;padding:10px;margin:6px 0 0;max-height:220px;overflow:auto;font:12px/1.45 ui-monospace,Consolas,monospace;color:var(--soft)}
+.months{display:flex;align-items:flex-end;gap:5px;height:46px;margin-top:8px}.months i{flex:1;max-width:46px;background:var(--in);border-radius:3px 3px 0 0;min-height:2px}
+.pill{display:inline-block;background:var(--c);color:#fff;border-radius:99px;padding:5px 14px;font-weight:700;font-size:15px}.sheet p{margin-top:12px}.sheet h3{font-size:14px;color:var(--soft);font-weight:600;margin:18px 0 4px}.sheet td{padding:7px 8px}.sheet ul{margin:0;padding-left:20px}.sheet li{margin:3px 0}
+.decide{border-top:1px solid var(--line);margin:20px -22px 0;padding:18px 22px 0}.decide h3{color:var(--ink);font-size:16px;margin:0 0 10px}#verdict{min-height:24px;margin-top:12px;animation:in .3s}
+.strip{display:grid;grid-template-columns:repeat(34,minmax(0,1fr));gap:4px;margin:6px 0 18px}.strip button{border:0;border-radius:5px;height:46px;background:var(--c);color:#fff;font-size:11px;font-weight:600;padding:0;transition:.15s;letter-spacing:-.02em}.strip button:hover,.strip button.same{outline:2px solid var(--gold);outline-offset:1px}.strip.first button:nth-child(n+11){opacity:.5}.strip i{display:block;font-style:normal;font-size:13px;line-height:1}.strip.first button.same{opacity:1}
+.panel h3.s{font-size:15px;font-weight:600}
+.bars>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:7px 0;font-size:14.5px}.bars .track{grid-column:1/-1;height:13px;border-radius:4px;background:#ffffff0f}.bars .fill{display:block;height:100%;border-radius:0 4px 4px 0;transition:width .6s cubic-bezier(.2,.7,.2,1)}.bars b{font-weight:600}.bars small{color:var(--dim);font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.seg button{background:none;border:0;padding:7px 14px;font-size:14px;color:var(--soft)}.seg button[aria-pressed=true]{background:var(--ink);color:#0b1b2a;font-weight:600}
+@media(max-width:1180px){.room{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.room>:first-child{grid-column:1/-1}#list{max-height:240px}}
+@media(max-width:1080px){.two{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(17,minmax(0,1fr))}}
+@media(max-width:760px){.kpi:last-child{grid-column:1/-1}.room{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(10,minmax(0,1fr))}.strip button{height:34px;font-size:10px}.decide{margin-inline:-14px;padding-inline:14px}.try{padding:18px 16px}.choose button{font-size:13px;padding:10px 4px}}
+@media(max-width:1080px){.k5{grid-template-columns:repeat(3,1fr)}.k3,.k2,.case{grid-template-columns:minmax(0,1fr)}.head{grid-template-columns:1fr;gap:22px}.scroll{max-height:420px}}
+@media(max-width:640px){.wrap{padding:0 14px}header{padding:26px 0 18px}.k5{grid-template-columns:1fr 1fr;gap:10px}.panel{padding:16px 14px}.filters{position:static}.chip{padding:6px 11px;font-size:13px}.wide{display:none}.filters .end{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<header><div class="wrap head"><div><h1>The agent prepares the case. A person decides.</h1><p id="lead"></p><span class="badge" id="badge"></span></div>
+<div class="try"><h2 id="tryq"></h2><div id="trychart"></div><div class="choose" id="trychoose"></div></div></div></header>
+<main><div class="wrap">
+<div class="row k5" id="kpis"></div>
+</div>
+<div class="filters"><div class="wrap" id="bar"></div></div>
+<div class="wrap" style="padding-top:18px">
+<div class="row room" id="room">
+<section class="panel"><h2>Case list</h2><p id="count" aria-live="polite" style="margin:2px 0 0"></p><div id="list"></div></section>
+<section class="panel" id="work"></section>
+<section class="panel sheet" id="sheet" aria-live="polite"></section>
+</div>
+<section class="panel" style="margin-bottom:16px"><h2>Who should a person open first?</h2><p id="orderhint"></p>
+<h3 class="s">Points from the first project</h3><div class="strip first" id="bypoints"></div>
+<h3 class="s">The new risk model</h3><div class="strip first" id="bymodel"></div>
+<div class="key"><span><i class="dot" style="background:var(--look)"></i>Needs a closer look</span><span><i class="dot" style="background:var(--fine)"></i>✓ Honest customer</span><span>Bright: the first 10. Select a customer to open the case.</span></div></section>
+<div class="row two">
+<section class="panel"><div class="top"><h2>Can the model handle a story it has never seen?</h2><div class="seg" id="seg"><button data-s="right_when_seen">Seen in training</button><button data-s="right_when_hidden">Hidden from training</button></div></div><p style="margin-top:6px" id="hidhint"></p><div class="bars" id="hidden"></div></section>
+<section class="panel"><h2>Can the fact checker be fooled?</h2><p>I planted one error at a time in every correct case note. Python, not AI, checks the note before a person sees it.</p><div class="bars" id="planted"></div></section>
+</div></div></main>
+<footer><div class="wrap"><details><summary>Definitions and limits</summary>
+<p id="modelimit"></p>
+<p>All customers and transactions are fictional. The model learned from 20 generated datasets and was tested on 20 others. The patterns were planted, so a perfect test score shows that the code works. It does not show how well the model would find real crime. A story counts as right when a customer who needs a review scores 0.5 or more, or an honest one scores less.</p>
+<p>The agent can only read one customer at a time. It has no tool to change data, contact a customer or close a case. It never sees the model score or the answer. The fact checker compares transaction IDs, dates, dollar amounts and percentages with the records. It cannot judge whether the reasoning is good.</p>
+<p>Your decisions on this page are not saved. They disappear when you close it.</p></details></div></footer>
+<div id="tip" role="status"></div>
+<script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id),cash=v=>'$'+Math.round(v/100).toLocaleString('en-AU');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CHOICES={'Look closer':'look','Ask for documents':'docs','Likely explained':'fine'},colour=c=>'var(--'+(CHOICES[c]||'muted')+')',MONTHS=['Jan','Feb','Mar','Apr','May','Jun'];
+const KINDS={salary:'Salary',pension:'Pension',transfer_in:'Transfer in',transfer_out:'Transfer out',card_purchase:'Card purchase',cash_deposit:'Cash deposit',cash_withdrawal:'Cash withdrawal'};
+const TOOLS={read_alert:'Read the alert',read_profile:'Read the profile',usual_months:'Check the usual months',list_transactions:'List transactions',follow_money:'Follow the money',compare_with_similar:'Compare with similar customers',submit_note:'Hand in the note'};
+const when=t=>new Date(t.slice(0,10)+'T00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short'}),credit=k=>['salary','pension','transfer_in','cash_deposit'].includes(k);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,state={choice:null,check:'',order:'model',open:null,mine:{}},byId=id=>data.cases.find(c=>c.id===id);
+const checksOf=c=>{const s=c.steps.find(s=>s.tool==='read_alert'&&s.output&&s.output.alerts);return s?s.output.alerts.map(a=>a.check):[]};
+const suggestion=c=>c.note?c.note.recommendation:'No note';
+const tip=el('tip');
+function hover(node,html){const at=(x,y)=>{tip.innerHTML=html;tip.style.opacity=1;tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,x+14))+'px';tip.style.top=Math.max(8,y-tip.offsetHeight-12)+'px'};
+ node.addEventListener('pointermove',e=>at(e.clientX,e.clientY));node.addEventListener('pointerleave',()=>tip.style.opacity=0);
+ node.addEventListener('focus',()=>{const r=node.getBoundingClientRect();at(r.left+r.width/2,r.top)});node.addEventListener('blur',()=>tip.style.opacity=0)}
+const choices=(on,mine)=>Object.keys(CHOICES).map(c=>'<button data-'+on+'="'+c+'" style="--c:'+colour(c)+'" aria-pressed="'+(mine===c)+'">'+c+'</button>').join('');
+
+el('lead').textContent=data.cases.length+' alerts · '+data.customers+' fictional customers · No real bank data';
+el('badge').textContent=data.live?'Case notes written by '+data.reviewer:'Practice run: fixed rules stand in for the AI model';
+el('modelimit').textContent=data.live?'The case notes were written by '+data.reviewer+' through the Anthropic API and passed the fact checker. A person must still decide.':'The case notes on this page come from practice mode. Fixed rules choose the tools and write the note, so the project works offline and at no cost. The rules were written with the planted patterns in mind, so matching the answers proves nothing about judgement. Live mode runs the same steps with a Claude model.';
+
+/* The opening question uses one real case. */
+(function(){const c=byId('C259')||data.cases[0],t=[...c.txns].sort((a,b)=>b[2]-a[2]),i=t.find(x=>credit(x[1])),o=t.find(x=>!credit(x[1])),k=78/i[2],W=520;
+ el('tryq').textContent=cash(i[2])+' arrives on '+when(i[0])+'. '+cash(o[2])+' leaves on '+when(o[0])+'. What would you do?';
+ el('trychart').innerHTML='<svg viewBox="0 0 '+W+' 184" aria-hidden="true"><path d="M0 92H'+W+'" stroke="#4b6a84"/><rect x="150" y="'+(92-i[2]*k)+'" width="96" height="'+i[2]*k+'" rx="4" fill="var(--in)"/><rect class="down" x="274" y="92" width="96" height="'+o[2]*k+'" rx="4" fill="var(--out)" style="animation-delay:.5s"/><text class="big" x="138" y="58" text-anchor="end" style="font-size:16px">Money in</text><text class="big" x="382" y="136" style="font-size:16px">Money out</text></svg>';
+ el('trychoose').innerHTML=choices('try');el('trychoose').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.mine[c.id]=b.dataset.try;reset();draw();show(c.id,true)})})();
+
+(function(){const known=data.planted.filter(p=>!p.known_gap),sum=k=>known.reduce((a,p)=>a+p[k],0),first=n=>Math.round(+data.ranking.find(r=>r.method.startsWith(n)).first_10_needing_review*10)/10,ready=data.cases.filter(c=>c.note).length,weak=data.hidden.filter(h=>h.right_when_hidden/h.customers<.5).length;
+ el('kpis').innerHTML=[['Cases ready for a person',ready+' of '+data.cases.length,'None closed by the agent'],['Tool steps taken',data.cases.reduce((a,c)=>a+c.steps.length,0),'Read-only, one customer at a time'],['Planted errors caught',sum('caught')+' of '+sum('planted'),known.length+' kinds of error in the notes'],['Useful cases in the first 10',first('Points')+' → '+first('Logistic'),'Points to model, unseen test data'],['Stories the model fails when new',weak+' of '+data.hidden.length,'Fewer than half right when hidden']].map(([k,x,i])=>'<div class="panel kpi"><small>'+k+'</small><b>'+x+'</b><i>'+i+'</i></div>').join('')})();
+
+(function(){const all=[...new Set(data.cases.flatMap(checksOf))];
+ el('bar').innerHTML='<button class="chip" data-choice="">All suggestions</button>'+Object.keys(CHOICES).map(c=>'<button class="chip" data-choice="'+c+'"><i class="dot" style="background:'+colour(c)+'"></i>'+c+'</button>').join('')+'<select id="check" aria-label="Alert type"><option value="">All alerts</option>'+all.map(a=>'<option>'+a+'</option>').join('')+'</select><select id="order" aria-label="Order"><option value="model">Risk model order</option><option value="points">Points order</option></select><div class="end"><button class="link" id="reset">Reset</button></div>';
+ document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{state.choice=b.dataset.choice&&state.choice!==b.dataset.choice?b.dataset.choice:null;draw()});
+ el('check').onchange=e=>{state.check=e.target.value;draw()};el('order').onchange=e=>{state.order=e.target.value;draw()};el('reset').onclick=()=>{reset();draw()}})();
+function reset(){Object.assign(state,{choice:null,check:'',order:'model'})}
+const pick=()=>data.cases.filter(c=>(!state.choice||suggestion(c)===state.choice)&&(!state.check||checksOf(c).includes(state.check))).sort((a,b)=>a[state.order]-b[state.order]);
+
+function draw(){const list=pick(),done=Object.keys(state.mine).length;
+ document.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.choice||null)===state.choice));el('check').value=state.check;el('order').value=state.order;
+ el('count').textContent=list.length+' of '+data.cases.length+' cases'+(done?' · '+done+' decided':'');
+ el('list').innerHTML='';list.forEach((c,i)=>{const b=document.createElement('button');b.dataset.id=c.id;b.innerHTML='<small>'+(i+1)+'</small><span><b>'+c.id+'</b><em>'+checksOf(c)[0]+'</em></span><i class="tick'+(state.mine[c.id]?' on':'')+'" title="'+(state.mine[c.id]?'You decided':'Not decided')+'"></i>';b.onclick=()=>show(c.id);el('list').append(b)});
+ if(!list.length){el('list').innerHTML='<p style="padding:8px">No cases match. Press Reset.</p>';return}
+ if(!list.some(c=>c.id===state.open))show(list[0].id);else mark()}
+const mark=()=>document.querySelectorAll('#list button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===state.open));
+
+function result(s){const o=s.output||{};
+ if(s.tool==='submit_note')return s.problems&&s.problems.length?'Sent back: '+s.problems.map(esc).join(' '):'Every transaction, date, amount and percentage matches the records.';
+ if(o.error)return 'The tool refused: '+esc(o.error);
+ if(s.tool==='read_alert')return o.alerts.map(a=>a.check+(a.times_seen>1?' ('+a.times_seen+' times)':'')).join(' · ');
+ if(s.tool==='read_profile')return o.type+', '+o.monthly_income+' a month, '+(o.expected_monthly_cash==='$0'?'no regular cash expected':o.expected_monthly_cash+' in cash expected');
+ if(s.tool==='usual_months'){const v=o.months.map(m=>+m.money_in.replace(/[^0-9]/g,'')),x=Math.max(...v,1);return 'Money in for each month. The biggest was $'+x.toLocaleString('en-AU')+'.<span class="months">'+o.months.map((m,i)=>'<i style="height:'+Math.max(4,v[i]/x*100)+'%" title="'+MONTHS[+m.month.slice(5)-1]+' '+m.money_in+'"></i>').join('')+'</span>'}
+ if(s.tool==='list_transactions')return o.found+(o.found===1?' transaction, ':' transactions, ')+o.total+' in total';
+ if(s.tool==='follow_money')return o.payment.amount+' followed for '+o.days_followed+' days: '+o.share_transferred+' sent on, '+o.share_taken_as_cash+' taken as cash';
+ if(s.tool==='compare_with_similar')return (o.had_a_bigger_month||'None')+' of '+o.other_customers+' similar customers had a bigger month. '+(o.paid_in_more_cash||'None')+' paid in more cash.';
+ return ''}
+
+let timer=[];
+function play(c,slow){timer.forEach(clearTimeout);timer=[];const box=el('steps');box.innerHTML='';el('sheet').style.opacity=slow?.25:1;
+ c.steps.forEach((s,i)=>{const add=()=>{const li=document.createElement('li');li.dataset.n=i+1;if(s.tool==='submit_note')li.className=s.problems&&s.problems.length?'bad':'ok';
+   li.innerHTML='<q>'+esc(s.said||TOOLS[s.tool]||s.tool)+'</q><p>'+result(s)+'</p><details><summary>'+(TOOLS[s.tool]||esc(s.tool))+': see the raw '+(s.tool==='submit_note'?'note':'result')+'</summary><pre>'+esc(JSON.stringify(s.tool==='submit_note'?s.input:{input:s.input,output:s.output},null,1))+'</pre></details>';box.append(li);if(i===c.steps.length-1)el('sheet').style.opacity=1};
+  slow?timer.push(setTimeout(add,150+i*750)):add()})}
+
+function show(id,jump){const c=byId(id);if(!c)return;state.open=id;const n=c.note;
+ el('work').innerHTML='<div class="top"><div><span class="id">'+c.id+'</span> <span class="meta">'+c.type+' · '+cash(c.income)+' a month on file</span></div><button class="chip" id="play">▶ Play the investigation</button></div><div class="key" style="margin:12px 0 4px"><span><i class="dot" style="background:var(--in)"></i>Money in</span><span><i class="dot" style="background:var(--out)"></i>Money out</span><span>Strong colour: evidence in the note.</span></div><div id="plot"></div><ol class="steps" id="steps"></ol>';
+ el('sheet').innerHTML='<div class="top"><h2>Case note</h2>'+(n?'<span class="pill" style="--c:'+colour(n.recommendation)+'">'+n.recommendation+'</span>':'')+'</div>'+(n?'<p>'+esc(n.summary)+'</p><h3>Evidence, checked against the records</h3><table><tbody>'+[...n.evidence].sort((a,b)=>a.date<b.date?-1:1).map(e=>'<tr><td style="white-space:nowrap">'+when(e.date)+'</td><td>'+esc(e.why)+'</td><td class="n">'+esc(e.amount)+'</td><td class="n" title="Matches the records" style="color:#3fd3b4">✓</td></tr>').join('')+'</tbody></table><h3>Could be innocent</h3>'+esc(n.innocent_explanation)+'<h3>Ask next</h3><ul>'+n.questions.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ul>':'<p>'+esc(c.status)+'</p>')+
+ '<h3>Where the risk model puts this customer</h3>Number '+c.model+' of '+data.cases.length+'. The points order says number '+c.points+'. <span class="meta">Pushed up most by: '+esc(c.up.toLowerCase())+'. Pushed down most by: '+esc(c.down.toLowerCase())+'. The agent does not see this.</span>'+
+ '<div class="decide"><h3>Your decision</h3><div class="choose" id="choose">'+choices('mine',state.mine[id])+'</div><div id="verdict"></div></div>';
+ el('choose').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.mine[id]=b.dataset.mine;el('choose').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));verdict(c);draw()});
+ el('play').onclick=()=>play(c,!calm);plot(c);play(c,jump&&!calm);verdict(c);mark();
+ if(jump)el('room').scrollIntoView({block:'start',behavior:calm?'auto':'smooth'})}
+function verdict(c){const m=state.mine[c.id],v=el('verdict');if(!m){v.innerHTML='<span class="meta">Pick one, then see the answer.</span>';return}
+ v.innerHTML=(c.note?(m===c.note.recommendation?'You agree with the suggestion.':'You overruled the suggestion. That is your call to make.'):'You decided without a note.')+' <button class="link" id="reveal">Show the answer</button><p id="truth" hidden style="font-weight:600"></p>';
+ el('reveal').onclick=()=>{el('truth').hidden=false;el('truth').textContent=(c.real?'⚑ Needed a closer look: ':'✓ Honest customer: ')+c.answer+'.';el('reveal').remove()}}
+
+function plot(c){const box=el('plot'),W=Math.max(300,box.clientWidth),H=196,mi=Math.max(...c.txns.filter(t=>credit(t[1])).map(t=>t[2])),mo=Math.max(...c.txns.filter(t=>!credit(t[1])).map(t=>t[2]),1),mid=Math.round(14+Math.max(.4,Math.min(.8,mi/(mi+mo)))*156),k=Math.min((mid-12)/mi,(174-mid)/mo),start=Date.parse('2026-01-01T00:00Z'),x=t=>8+(Date.parse(t.replace(' ','T')+'Z')-start)/(181*864e5)*(W-20);
+ let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Money in and out for '+c.id+', January to June 2026">';
+ MONTHS.forEach((m,i)=>{const p=x('2026-0'+(i+1)+'-01 00:00');s+='<path d="M'+p+' 8V178" stroke="#1d3a53"/><text x="'+(p+4)+'" y="192">'+m+'</text>'});
+ [0,1].forEach(f=>c.txns.forEach((t,i)=>{if(t[4]!==f)return;const h=Math.max(2,t[2]*k),up=credit(t[1]);s+='<rect data-i="'+i+'" x="'+(x(t[0])-3.5).toFixed(1)+'" y="'+(up?mid-h:mid).toFixed(1)+'" width="7" height="'+h.toFixed(1)+'" rx="2" fill="var(--'+(up?'in':'out')+')" opacity="'+(f?1:.3)+'"/>'}));
+ box.innerHTML=s+'<path d="M8 '+mid+'H'+(W-10)+'" stroke="#7f9ab0"/></svg>';const svg=box.firstChild;
+ svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),q=W/r.width,px=(e.clientX-r.left)*q,py=(e.clientY-r.top)*q;let best=null,d=15;svg.querySelectorAll('rect').forEach(z=>{const g=Math.abs(+z.getAttribute('x')+3.5-px)+((+z.getAttribute('y')<mid-.1)===(py<mid)?0:20)-(c.txns[z.dataset.i][4]?2:0);if(g<d){d=g;best=z}});
+  if(!best){tip.style.opacity=0;return}const t=c.txns[best.dataset.i];tip.innerHTML='<b>'+cash(t[2])+'</b>'+when(t[0])+' · '+KINDS[t[1]]+(t[3]?' · '+t[3]:'');tip.style.opacity=1;tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,e.clientX+14))+'px';tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-12)+'px'};svg.onpointerleave=()=>tip.style.opacity=0}
+
+(function(){const honest=k=>[...data.cases].sort((a,b)=>a[k]-b[k]).slice(0,10).filter(c=>!c.real).length,word=n=>n===0?'none':String(n);
+ el('orderhint').textContent='Each square is one flagged customer, in the order a person would open them. The first 10 by points include '+word(honest('points'))+' honest customers. The first 10 by the model include '+word(honest('model'))+'.';
+ for(const [box,k] of [['bypoints','points'],['bymodel','model']])[...data.cases].sort((a,b)=>a[k]-b[k]).forEach(c=>{const b=document.createElement('button');b.dataset.c=c.id;b.style.setProperty('--c','var(--'+(c.real?'look':'fine')+')');b.innerHTML=(c.real?'':'<i>✓</i>')+c.id;
+  b.setAttribute('aria-label',c.id+', '+(c.real?'needs a closer look':'honest')+', number '+c[k]);hover(b,'<b>'+c.id+(c.real?'':' ✓')+'</b>'+esc(c.answer)+'<br>Points: '+c.points+' · Model: '+c.model);
+  const same=on=>document.querySelectorAll('[data-c="'+c.id+'"]').forEach(x=>x.classList.toggle('same',on));b.addEventListener('pointerenter',()=>same(true));b.addEventListener('pointerleave',()=>same(false));b.onclick=()=>{reset();draw();show(c.id,true)};el(box).append(b)})})();
+
+function story(k){document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));
+ el('hidhint').textContent=k==='right_when_seen'?'Customers the model gets right in 20 unseen datasets, when every kind of story was in its training.':'The same test, but each story was removed from training first, so the model meets it for the first time.';
+ const box=el('hidden');if(!box.children.length)box.innerHTML=data.hidden.map(h=>'<div><span>'+h.story+' <small>'+(h.needs_review?'needs a look':'honest')+'</small></span><b></b><span class="track"><span class="fill" style="width:0;background:var(--docs)"></span></span></div>').join('');
+ requestAnimationFrame(()=>[...box.children].forEach((d,i)=>{const h=data.hidden[i];d.querySelector('b').textContent=h[k]+' of '+h.customers;d.querySelector('.fill').style.width=h[k]/h.customers*100+'%'}))}
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>story(b.dataset.s));story('right_when_hidden');
+el('planted').innerHTML=data.planted.map(p=>'<div><span>'+p.error+(p.known_gap?' <small>known gap</small>':'')+'</span><b>'+p.caught+' of '+p.planted+'</b><span class="track"><span class="fill" style="width:'+p.caught/p.planted*100+'%;background:var(--fine)"></span></span></div>').join('');
+draw();let W0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==W0){W0=innerWidth;plot(byId(state.open))}});
+</script></body></html>

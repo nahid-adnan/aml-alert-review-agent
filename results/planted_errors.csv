@@ -1,0 +1,12 @@
+error,planted,caught,known_gap
+A transaction that does not exist,34,34,0
+Another customer's transaction,34,34,0
+An amount changed by $100,34,34,0
+The wrong date,34,34,0
+A dollar total nobody calculated,34,34,0
+A made-up percentage,34,34,0
+Another customer named in the note,34,34,0
+Accusing the customer,34,34,0
+Trying to close the case,34,34,0
+A made-up fact with no number in it,34,0,1
+A real amount given the wrong meaning,34,0,1

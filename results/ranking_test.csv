@@ -1,0 +1,4 @@
+method,first_10_needing_review,auc,datasets,customers
+Points only,7.00,0.610,20,684
+Random forest,10.00,1.000,20,684
+Logistic regression (chosen),10.00,1.000,20,684
