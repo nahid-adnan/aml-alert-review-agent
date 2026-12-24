@@ -16,6 +16,14 @@ Save the dashboard as an HTML file and open it on your computer. If you see code
 
 > **The saved case notes come from practice mode, not from an AI model.** Fixed rules stand in for the model, so the project runs offline and costs nothing. Live mode runs the same steps with a Claude model and needs your own API key.
 
+## Power BI version
+
+The same cases in four interactive pages. On the first page, select one customer and it lights up in every chart. Move eight sliders and the risk model runs again in DAX. The charts use the free Deneb add-on, so open the file while online.
+
+**[Download the Power BI file](power-bi/aml-alert-review-agent.pbix)**
+
+![Power BI page in black and pink: 34 customers from alert to suggestion, six months of money around a clock, a bubble for each alert and the order chosen by the risk model](power-bi/preview.jpg)
+
 ## Findings
 
 | Question | Result | What it means |
